@@ -1,21 +1,4 @@
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-
-# 渲染临时产物
-_render.html
-*.raw.png
-_p.html
-_av.html
-_pv.html
-_idx.png
-
-# 编辑器 / 系统
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-desktop.ini
+_*.svg
+_*.png
+_*.html
