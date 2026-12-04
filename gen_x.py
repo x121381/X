@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -204,12 +205,72 @@ def extent(pts, font_size: float, margin: float, vector: bool = True):
 
 
 # --------------------------------------------------------------------------
-# 3. 三种 SVG
+# 3. 背景层：低清晰度的代码 / 数字雨
+# --------------------------------------------------------------------------
+CODE_FRAGMENTS = [
+    "0x00", "0x1f", "0xff", "0b1011", "10110100", "0110 1101", "0o755",
+    "int i = 0;", "for (i = 0; i < n; i++)", "if (x == 0) return;",
+    "while (n--) {}", "x ^= y;", "n <<= 1;", "0xdeadbeef", "0xc0ffee",
+    "printf(\"%d\\n\", n);", "return 0;", "NULL", "0.0f", "1e-9",
+    "SELECT * FROM t", "git commit -m \"\"", "npm i", "sudo !!",
+    "01001110 01001111", "0x7fffffff", "uint32_t", "void *p = NULL;",
+    "assert(n != 0);", "memset(buf, 0, n);", "sizeof(int)",
+    "0x0041 0x0042", "1 << 31", "~0u", "0b00000000", "%.2f",
+]
+
+SYMBOL_POOL = "0123456789abcdef{}[]()<>;:=+-*/&|^~!?.,"
+
+
+def bg_code_layer(w: float, h: float, color: str, *, seed: int = 7,
+                  rows: int = 22, opacity: float = 0.10,
+                  font_size: float = 11.0, blur: float = 1.1) -> str:
+    """生成一层代码/数字背景。
+
+    用固定 seed 的伪随机，重建结果稳定。所有颜色与透明度写在
+    presentation attribute 上，不依赖 <style>，GitHub 上也能正常渲染。
+    """
+    rng = random.Random(seed)
+    line_h = h / rows
+    parts: list[str] = []
+    for r in range(rows):
+        y = r * line_h + line_h * 0.72
+        # 每行起点随机左移，制造溢出感
+        x = -rng.uniform(0, w * 0.18)
+        chunks: list[str] = []
+        while x < w:
+            if rng.random() < 0.62:
+                frag = rng.choice(CODE_FRAGMENTS)
+            else:
+                frag = "".join(rng.choice(SYMBOL_POOL)
+                               for _ in range(rng.randint(4, 14)))
+            chunks.append((x, frag))
+            x += len(frag) * font_size * 0.62 + rng.uniform(8, 26)
+        for cx, frag in chunks:
+            esc = (frag.replace("&", "&amp;").replace("<", "&lt;")
+                   .replace(">", "&gt;").replace('"', "&quot;"))
+            parts.append(f'    <text x="{cx:.1f}" y="{y:.1f}">{esc}</text>')
+    body = "\n".join(parts)
+    return (
+        f'  <defs>\n'
+        f'    <filter id="bgblur" x="-5%" y="-5%" width="110%" height="110%">\n'
+        f'      <feGaussianBlur stdDeviation="{blur}"/>\n'
+        f'    </filter>\n'
+        f'  </defs>\n'
+        f'  <g fill="{color}" fill-opacity="{opacity}" filter="url(#bgblur)" '
+        f'font-family="{FONT_STACK}" font-size="{font_size}" '
+        f'xml:space="preserve">\n{body}\n  </g>\n'
+    )
+
+
+# --------------------------------------------------------------------------
+# 4. SVG 输出
 # --------------------------------------------------------------------------
 def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  margin: float = 18.0, palette: str = DEFAULT_PALETTE,
                  vector: bool = True, inline: bool = False,
-                 color: str | None = None) -> str:
+                 color: str | None = None, background: bool = False,
+                 bg_opacity: float = 0.20, bg_blur: float = 1.0,
+                 bg_rows: int = 26) -> str:
     """透明背景 SVG。
 
     inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
@@ -220,6 +281,7 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
     color       ：指定单一颜色（配合 inline=True 生成固定色版本）。
                   在 GitHub 上要跟随主题，就用 <picture> 切换 -light / -dark 两个
                   固定色文件 —— media 查询由浏览器处理，不经过 SVG 样式表。
+    background  ：在底层铺一层低透明度的代码 / 数字，降低整体清晰度。
     """
     p = PALETTES[palette]
     if inline or color:
@@ -250,11 +312,15 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
             "  </style>\n"
         )
     x, y, w, h = extent(pts, font_size, margin, vector)
+    bg = ""
+    if background:
+        bg = bg_code_layer(w, h, color or p["light"], opacity=bg_opacity,
+                           rows=bg_rows, blur=bg_blur)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
 height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
 aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
-{style_block}{group}
+{bg}{style_block}{group}
 </svg>
 """
 
@@ -447,7 +513,8 @@ PRESETS = {
 
 
 def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
-         palette: str = DEFAULT_PALETTE, glow: bool = False) -> dict:
+         palette: str = DEFAULT_PALETTE, glow: bool = False,
+         background: bool = False) -> dict:
     os.makedirs(outdir, exist_ok=True)
 
     def dump(name: str, text: str) -> None:
@@ -463,6 +530,13 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
          svg_adaptive(grid, palette=palette, color=PALETTES[palette]["light"]))
     dump(f"{tag}-dark.svg",
          svg_adaptive(grid, palette=palette, color=PALETTES[palette]["dark"]))
+    # 带代码背景的版本（背景层不依赖 <style>，GitHub 上同样有效）
+    dump(f"{tag}-light-bg.svg",
+         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["light"],
+                      background=True))
+    dump(f"{tag}-dark-bg.svg",
+         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["dark"],
+                      background=True))
     dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow))
     dump(f"{tag}-card-anim.svg", svg_card(grid, animated=True, palette=palette,
                                          glow=glow))
