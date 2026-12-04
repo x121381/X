@@ -1,9 +1,9 @@
 # X
 
-用字符 `0` 拼出来的字母 X。19 行，视觉比例 1.11 : 1，灰色，随系统深浅色主题自动切换灰阶。
+用字符 `0` 拼出来的字母 X。19 行，视觉比例 1.11 : 1，灰色。每个 `0` 是一个矢量椭圆环，不依赖字体。
 
 <p align="center">
-  <img src="./x-zeros-adaptive.svg" alt="X made of zeros" width="240">
+  <img src="./x-zeros-github.svg" alt="X made of zeros" width="280">
 </p>
 
 <p align="center">
@@ -46,13 +46,14 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `x-zeros-adaptive.svg` | 透明背景，浅色主题 `#57606a` / 深色主题 `#b1bac4` |
+| `x-zeros-github.svg` | **GitHub 上用这个**，颜色写在内联属性里，不依赖 `<style>` |
+| `x-zeros-adaptive.svg` | 自己的站点用这个，`prefers-color-scheme` 自动跟随深浅色 |
 | `x-zeros-card.svg` | 深色圆角卡片 + 浅灰渐变字 |
 | `x-zeros-card-anim.svg` | 卡片版 + 逐字点亮动画 |
-| `x-zeros-card.png` | 794×738 横版海报 |
+| `x-zeros-card.png` | 794×744 横版海报 |
 | `x-zeros-avatar.png` | 512×512 方形头像，无底板 |
 | `x-zeros-ascii.txt` | 纯文本版 |
-| `variants/` | 其余六档，每档四个文件 |
+| `variants/` | 其余六档，每档五个文件 |
 | `index.html` | GitHub Pages 预览页 |
 | `gen_x.py` | 生成脚本 |
 
@@ -74,13 +75,18 @@
 
 默认灰色，取 GitHub 原生中性色：
 
-| 主题 | 色值 | 对比度 |
-| --- | --- | --- |
-| 浅色页面 | `#57606a` | 5.9 : 1 |
-| 深色页面 | `#b1bac4` | 8.4 : 1 |
-| 卡片版 | `#d0d7de → #adbac7 → #8b949e` | 深底浅灰渐变 |
+| 用途 | 色值 |
+| --- | --- |
+| 浅色页面（adaptive） | `#57606a` |
+| 深色页面（adaptive） | `#b1bac4` |
+| GitHub 版（单一中间灰） | `#7d8590` |
+| 卡片版渐变 | `#d0d7de → #adbac7 → #8b949e` |
 
-同一个 `-adaptive.svg` 里用 `@media (prefers-color-scheme: dark)` 自动切换。
+`-adaptive.svg` 里用 `@media (prefers-color-scheme: dark)` 自动切换，
+适合自己的站点 / GitHub Pages。
+
+`-github.svg` 不依赖样式表，用一个深浅底都看得清的中间灰 —— 因为
+**GitHub 渲染 README 里的 SVG 时会剥掉 `<style>`**，样式版在 GitHub 上不生效。
 
 ## 用法
 
@@ -88,14 +94,14 @@ README 里引用：
 
 ```html
 <p align="center">
-  <img src="./x-zeros-adaptive.svg" alt="X made of zeros" width="240">
+  <img src="./x-zeros-github.svg" alt="X made of zeros" width="280">
 </p>
 ```
 
-raw 直链（`USER/REPO/BRANCH` 换成你的）：
+raw 直链：
 
 ```markdown
-![X made of zeros](https://raw.githubusercontent.com/x121381/X/main/x-zeros-adaptive.svg)
+![X made of zeros](https://raw.githubusercontent.com/x121381/X/main/x-zeros-github.svg)
 ```
 
 ## 自己改

@@ -194,11 +194,11 @@
 
   <header>
     <h1>X · made of zeros</h1>
-    <p class="sub">19 行 <code>0</code>，视觉比例 <code id="ratioLabel">1.11 : 1</code>，随系统深浅色自动换灰阶</p>
+    <p class="sub">19 行 <code>0</code>，视觉比例 <code id="ratioLabel">1.11 : 1</code>，矢量绘制不依赖字体</p>
   </header>
 
   <div class="stage">
-    <img id="art" src="x-zeros-adaptive.svg" alt="The letter X drawn with 0">
+    <img id="art" src="x-zeros-github.svg" alt="The letter X drawn with 0">
   </div>
 
   <div class="tabs" id="tabs">
@@ -242,10 +242,13 @@
 
   <section class="usage">
     <h2>用在 GitHub 页面</h2>
-    <pre><span class="c">&lt;!-- README 里引用 SVG --&gt;</span>
+    <pre><span class="c">&lt;!-- README 里引用：GitHub 上必须用 -github.svg --&gt;</span>
 &lt;p align="center"&gt;
-  &lt;img src="./x-zeros-adaptive.svg" alt="X made of zeros" width="240"&gt;
+  &lt;img src="./x-zeros-github.svg" alt="X made of zeros" width="280"&gt;
 &lt;/p&gt;
+
+<span class="c"># 自己的站点可以用 -adaptive.svg，跟随深浅色自动换色</span>
+&lt;img src="./x-zeros-adaptive.svg" width="280"&gt;
 
 <span class="c"># 重新生成某一档</span>
 <span class="k">python</span> gen_x.py --step 2 --stroke 5
@@ -259,7 +262,7 @@
 </div>
 
 <script>
-const SVGS = {"std": "x-zeros-adaptive.svg", "huge": "variants/huge/huge-adaptive.svg", "small": "variants/small/small-adaptive.svg", "mid": "variants/mid/mid-adaptive.svg", "wide": "variants/wide/wide-adaptive.svg", "xwide": "variants/xwide/xwide-adaptive.svg", "xxwide": "variants/xxwide/xxwide-adaptive.svg"};
+const SVGS = {"std": "x-zeros-github.svg", "huge": "variants/huge/huge-github.svg", "small": "variants/small/small-github.svg", "mid": "variants/mid/mid-github.svg", "wide": "variants/wide/wide-github.svg", "xwide": "variants/xwide/xwide-github.svg", "xxwide": "variants/xxwide/xxwide-github.svg"};
 const ARTS = {
   "std": " 00000                               00000\n   00000                           00000\n     00000                       00000\n       00000                   00000\n         00000               00000\n           00000           00000\n             00000       00000\n               00000   00000\n                 000000000\n                   00000\n                 000000000\n               00000   00000\n             00000       00000\n           00000           00000\n         00000               00000\n       00000                   00000\n     00000                       00000\n   00000                           00000\n 00000                               00000",
   "huge": " 000000                                          000000\n   000000                                      000000\n     000000                                  000000\n       000000                              000000\n         000000                          000000\n           000000                      000000\n             000000                  000000\n               000000              000000\n                 000000          000000\n                   000000      000000\n                     000000  000000\n                       0000000000\n                         000000\n                       0000000000\n                     000000  000000\n                   000000      000000\n                 000000          000000\n               000000              000000\n             000000                  000000\n           000000                      000000\n         000000                          000000\n       000000                              000000\n     000000                                  000000\n   000000                                      000000\n 000000                                          000000",

@@ -167,9 +167,9 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     完全不依赖 <style>（camo / 各种 Markdown 渲染器可能剥离样式表）。
     """
     pts, cw, lh = cell_centers(grid, font_size)
-    rx = cw * 0.34
-    ry = lh * 0.32
-    sw = font_size * 0.12
+    rx = cw * 0.36
+    ry = lh * 0.34
+    sw = font_size * 0.15
     parts: list[str] = []
     idx = 0
     for x, y in pts:

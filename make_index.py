@@ -21,14 +21,15 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (键, 标题, 行数, 列数, 宽高比, svg 路径)
+# 页面用 -github.svg：内联属性，不依赖 <style>，任何渲染器结果一致
 VARIANTS = [
-    ("std",    "默认 · 窄", 19, 42, "1.11", "x-zeros-adaptive.svg"),
-    ("huge",   "大版",      25, 55, "1.10", "variants/huge/huge-adaptive.svg"),
-    ("small",  "短版",      13, 29, "1.12", "variants/small/small-adaptive.svg"),
-    ("mid",    "中",        19, 50, "1.32", "variants/mid/mid-adaptive.svg"),
-    ("wide",   "宽",        19, 60, "1.58", "variants/wide/wide-adaptive.svg"),
-    ("xwide",  "更宽",      19, 70, "1.84", "variants/xwide/xwide-adaptive.svg"),
-    ("xxwide", "很宽",      19, 78, "2.05", "variants/xxwide/xxwide-adaptive.svg"),
+    ("std",    "默认 · 窄", 19, 42, "1.11", "x-zeros-github.svg"),
+    ("huge",   "大版",      25, 55, "1.10", "variants/huge/huge-github.svg"),
+    ("small",  "短版",      13, 29, "1.12", "variants/small/small-github.svg"),
+    ("mid",    "中",        19, 50, "1.32", "variants/mid/mid-github.svg"),
+    ("wide",   "宽",        19, 60, "1.58", "variants/wide/wide-github.svg"),
+    ("xwide",  "更宽",      19, 70, "1.84", "variants/xwide/xwide-github.svg"),
+    ("xxwide", "很宽",      19, 78, "2.05", "variants/xxwide/xxwide-github.svg"),
 ]
 
 
@@ -263,11 +264,11 @@ def main() -> int:
 
   <header>
     <h1>X · made of zeros</h1>
-    <p class="sub">19 行 <code>0</code>，视觉比例 <code id="ratioLabel">1.11 : 1</code>，随系统深浅色自动换灰阶</p>
+    <p class="sub">19 行 <code>0</code>，视觉比例 <code id="ratioLabel">1.11 : 1</code>，矢量绘制不依赖字体</p>
   </header>
 
   <div class="stage">
-    <img id="art" src="x-zeros-adaptive.svg" alt="The letter X drawn with 0">
+    <img id="art" src="x-zeros-github.svg" alt="The letter X drawn with 0">
   </div>
 
   <div class="tabs" id="tabs">
@@ -284,10 +285,13 @@ def main() -> int:
 
   <section class="usage">
     <h2>用在 GitHub 页面</h2>
-    <pre><span class="c">&lt;!-- README 里引用 SVG --&gt;</span>
+    <pre><span class="c">&lt;!-- README 里引用：GitHub 上必须用 -github.svg --&gt;</span>
 &lt;p align="center"&gt;
-  &lt;img src="./x-zeros-adaptive.svg" alt="X made of zeros" width="240"&gt;
+  &lt;img src="./x-zeros-github.svg" alt="X made of zeros" width="280"&gt;
 &lt;/p&gt;
+
+<span class="c"># 自己的站点可以用 -adaptive.svg，跟随深浅色自动换色</span>
+&lt;img src="./x-zeros-adaptive.svg" width="280"&gt;
 
 <span class="c"># 重新生成某一档</span>
 <span class="k">python</span> gen_x.py --step 2 --stroke 5
