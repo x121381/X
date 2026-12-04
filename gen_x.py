@@ -460,11 +460,17 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
     if background:
         bg = bg_code_layer(w, h, color or p["light"], opacity=bg_opacity,
                            rows=bg_rows, blur=bg_blur)
+    led_bg = ""
+    if led:
+        # LED 风格自带深底板（青色字在浅背景上看不清）
+        led_bg = (f'  <rect x="{x:.2f}" y="{y:.2f}" width="{math.ceil(w)}" '
+                  f'height="{math.ceil(h)}" fill="{LED_COLORS["bg"]}" '
+                  f'fill-opacity="0.88" rx="14"/>\n')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
 height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
 aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
-{bg}{style_block}{group}
+{led_bg}{bg}{style_block}{group}
 </svg>
 """
 
@@ -702,6 +708,10 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
          adaptive(color=PALETTES[palette]["light"], background=True))
     dump(f"{tag}-dark-bg.svg",
          adaptive(color=PALETTES[palette]["dark"], background=True))
+    # LED + 代码背景：数字屏质感的一版
+    dump(f"{tag}-led-bg.svg",
+         adaptive(color=LED_COLORS["color"], led=True, background=True,
+                  bg_opacity=0.14, bg_blur=1.2))
     dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow, **st))
     dump(f"{tag}-card-anim.svg",
          svg_card(grid, animated=True, palette=palette, glow=glow, **st))
