@@ -3,12 +3,8 @@
 """
 校验内嵌 ASCII 图与实际 .txt 文件逐字一致。
 
-检查两处：
-  README.md  首段代码块 == x-zeros-ascii.txt
-  ASCII.md   七段代码块 == 七份 .txt
-
-运行：
-  python check_readme.py
+README.md 只放 SVG，纯文本集中在 ASCII.md；若 README 里也有 text 代码块，
+会一并校验。找不到代码块不算错误。
 """
 import os
 import re
@@ -51,29 +47,26 @@ def compare(label: str, rel: str, block: str) -> bool:
 def main() -> int:
     ok = True
 
+    ascii_path = os.path.join(HERE, "ASCII.md")
+    if not os.path.exists(ascii_path):
+        print("ASCII.md 不存在，先运行 python make_readme.py")
+        return 1
+
+    doc = open(ascii_path, encoding="utf-8").read()
+    blocks = re.findall(r"```text\n(.*?)```", doc, re.S)
+    print(f"ASCII.md: {len(blocks)} block(s), expected {len(ALL)}")
+    if len(blocks) != len(ALL):
+        ok = False
+    for rel, block in zip(ALL, blocks):
+        ok &= compare("ASCII.md", rel, block)
+
     readme_path = os.path.join(HERE, "README.md")
     if os.path.exists(readme_path):
         readme = open(readme_path, encoding="utf-8").read()
-        blocks = re.findall(r"```text\n(.*?)```", readme, re.S)
-        print(f"README.md: {len(blocks)} text block(s)")
-        if blocks:
-            ok &= compare("README.md", ALL[0], blocks[0])
-        else:
-            print("  README.md: 没有 text 代码块")
-            ok = False
-
-    ascii_path = os.path.join(HERE, "ASCII.md")
-    if os.path.exists(ascii_path):
-        doc = open(ascii_path, encoding="utf-8").read()
-        blocks = re.findall(r"```text\n(.*?)```", doc, re.S)
-        print(f"ASCII.md: {len(blocks)} block(s), expected {len(ALL)}")
-        if len(blocks) != len(ALL):
-            ok = False
-        for rel, block in zip(ALL, blocks):
-            ok &= compare("ASCII.md", rel, block)
-    else:
-        print("ASCII.md 不存在，先运行 python make_readme.py")
-        ok = False
+        rb = re.findall(r"```text\n(.*?)```", readme, re.S)
+        print(f"README.md: {len(rb)} text block(s)")
+        for block in rb:
+            ok &= compare("README.md", ALL[0], block)
 
     print("ALL OK" if ok else "FAILED")
     return 0 if ok else 1

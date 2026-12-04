@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 生成 index.html —— GitHub Pages 的预览页。
@@ -21,15 +21,15 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # (键, 标题, 行数, 列数, 宽高比, svg 路径)
-# 页面用 -github.svg：内联属性，不依赖 <style>，任何渲染器结果一致
+# 页面用 -light.svg：颜色内联，不依赖 <style>，任何渲染器结果一致
 VARIANTS = [
-    ("std",    "默认 · 窄", 19, 42, "1.11", "x-zeros-light.svg"),
-    ("huge",   "大版",      25, 55, "1.10", "variants/huge/huge-light.svg"),
-    ("small",  "短版",      13, 29, "1.12", "variants/small/small-light.svg"),
-    ("mid",    "中",        19, 50, "1.32", "variants/mid/mid-light.svg"),
-    ("wide",   "宽",        19, 60, "1.58", "variants/wide/wide-light.svg"),
-    ("xwide",  "更宽",      19, 70, "1.84", "variants/xwide/xwide-light.svg"),
-    ("xxwide", "很宽",      19, 78, "2.05", "variants/xxwide/xxwide-light.svg"),
+    ("std",    "默认 · 单排", 25, 50, "1.00", "x-zeros-light.svg"),
+    ("huge",   "大版",        25, 50, "1.00", "variants/huge/huge-light.svg"),
+    ("small",  "短版",        13, 26, "1.00", "variants/small/small-light.svg"),
+    ("mid",    "19 行",       19, 42, "1.11", "variants/mid/mid-light.svg"),
+    ("wide",   "宽",          19, 60, "1.58", "variants/wide/wide-light.svg"),
+    ("xwide",  "更宽",        19, 70, "1.84", "variants/xwide/xwide-light.svg"),
+    ("xxwide", "很宽",        19, 78, "2.05", "variants/xxwide/xxwide-light.svg"),
 ]
 
 
@@ -264,7 +264,7 @@ def main() -> int:
 
   <header>
     <h1>X · made of zeros</h1>
-    <p class="sub">19 行 <code>0</code>，视觉比例 <code id="ratioLabel">1.11 : 1</code>，矢量绘制不依赖字体</p>
+    <p class="sub">25 行 <code>0</code>，单排笔画 · 视觉比例 <code id="ratioLabel">1.00 : 1</code> · 远看是线，近看是 0</p>
   </header>
 
   <div class="stage">

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 用字符 0 拼出字母 X。
@@ -122,10 +122,18 @@ def visual_ratio(grid: list[str]) -> float:
 # --------------------------------------------------------------------------
 # 2. 网格 -> SVG 节点
 # --------------------------------------------------------------------------
-def cell_centers(grid: list[str], font_size: float):
-    """每个 0 的中心坐标 + 单元格宽高。"""
-    cw = font_size * CW_RATIO
-    lh = font_size * LH_RATIO
+def cell_centers(grid: list[str], font_size: float, spread: float = 1.0,
+                 spread_y: float | None = None):
+    """每个 0 的中心坐标 + 单元格宽高。
+
+    spread   ：横向格距倍数。调大后同排的 0 之间拉开空隙，近看更分明。
+    spread_y ：纵向格距倍数，默认跟 spread 一致。想让远看成线时把它压到 1.0
+               以下（0 纵向相接），同时用 spread 把横向拉开。
+    """
+    if spread_y is None:
+        spread_y = spread
+    cw = font_size * CW_RATIO * spread
+    lh = font_size * LH_RATIO * spread_y
     pts: list[tuple[float, float]] = []
     for i, line in enumerate(grid):
         y = i * lh + lh / 2
@@ -158,19 +166,30 @@ def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
 
 
 def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
-                 total: int = 0, color: str | None = None):
+                 total: int = 0, color: str | None = None,
+                 spread: float = 1.0, ring: float = 1.0,
+                 spread_y: float | None = None, ring_y: float | None = None):
     """椭圆环版本：每个 0 画成 stroke 椭圆，不依赖字体，任何渲染器结果一致。
 
     GitHub 会把 README 里的 SVG 经 camo 代理渲染，字体回退后 advance 不是 0.6em，
     逐字定位的 <text> 会互相重叠糊成一团。用几何图形就没有这个问题。
 
+    spread / spread_y：横向 / 纵向格距倍数。横向拉大、纵向压小，就能做到
+                       「远看是线、近看是 0」—— 横排分开所以近看分明，
+                       纵列相接所以远看连成线。
+    ring / ring_y    ：字形相对基础格距的比例，控制 0 的大小与笔画粗细。
+
     color 不为 None 时把描边色写进每个 <ellipse> 的 presentation attribute，
     完全不依赖 <style>（camo / 各种 Markdown 渲染器可能剥离样式表）。
     """
-    pts, cw, lh = cell_centers(grid, font_size)
-    rx = cw * 0.36
-    ry = lh * 0.34
-    sw = font_size * 0.15
+    pts, cw, lh = cell_centers(grid, font_size, spread, spread_y)
+    if ring_y is None:
+        ring_y = ring
+    base_cw = font_size * CW_RATIO
+    base_lh = font_size * LH_RATIO
+    rx = base_cw * 0.36 * ring
+    ry = base_lh * 0.34 * ring_y
+    sw = font_size * 0.15 * min(ring, ring_y)
     parts: list[str] = []
     idx = 0
     for x, y in pts:
@@ -188,15 +207,22 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     return "\n".join(parts), pts
 
 
-def extent(pts, font_size: float, margin: float, vector: bool = True):
+def extent(pts, font_size: float, margin: float, vector: bool = True,
+           spread: float = 1.0, ring: float = 1.0,
+           spread_y: float | None = None, ring_y: float | None = None):
     """由节点实际范围算 viewBox，四周留白一致、不裁切。"""
-    cw = font_size * CW_RATIO
-    lh = font_size * LH_RATIO
-    left = min(x for x, _ in pts) - cw / 2
-    right = max(x for x, _ in pts) + cw / 2
+    if spread_y is None:
+        spread_y = spread
+    if ring_y is None:
+        ring_y = ring
+    # 半宽按字形本身算（不是格距），否则 spread 变大时留白会过宽
+    glyph_w = font_size * CW_RATIO * ring
+    glyph_h = font_size * LH_RATIO * ring_y
+    left = min(x for x, _ in pts) - glyph_w / 2
+    right = max(x for x, _ in pts) + glyph_w / 2
     if vector:
-        top = min(y for _, y in pts) - lh / 2
-        bottom = max(y for _, y in pts) + lh / 2
+        top = min(y for _, y in pts) - glyph_h / 2
+        bottom = max(y for _, y in pts) + glyph_h / 2
     else:
         top = min(y for _, y in pts) - font_size * 0.80
         bottom = max(y for _, y in pts) + font_size * 0.20
@@ -270,7 +296,9 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  vector: bool = True, inline: bool = False,
                  color: str | None = None, background: bool = False,
                  bg_opacity: float = 0.20, bg_blur: float = 1.0,
-                 bg_rows: int = 26) -> str:
+                 bg_rows: int = 26, spread: float = 1.0,
+                 ring: float = 1.0, spread_y: float | None = None,
+                 ring_y: float | None = None) -> str:
     """透明背景 SVG。
 
     inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
@@ -286,11 +314,15 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
     p = PALETTES[palette]
     if inline or color:
         c = color or p.get("mid", p["light"])
-        nodes, pts = vector_nodes(grid, font_size=font_size, color=c)
+        nodes, pts = vector_nodes(grid, font_size=font_size, color=c,
+                                  spread=spread, ring=ring,
+                                  spread_y=spread_y, ring_y=ring_y)
         group = f'  <g>\n{nodes}\n  </g>'
         style_block = ""
     elif vector:
-        nodes, pts = vector_nodes(grid, font_size=font_size)
+        nodes, pts = vector_nodes(grid, font_size=font_size,
+                                  spread=spread, ring=ring,
+                                  spread_y=spread_y, ring_y=ring_y)
         group = f'  <g class="z">\n{nodes}\n  </g>'
         style_block = (
             "  <style>\n"
@@ -311,7 +343,8 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
             f'{{ .z {{ fill: {p["dark"]}; }} }}\n'
             "  </style>\n"
         )
-    x, y, w, h = extent(pts, font_size, margin, vector)
+    x, y, w, h = extent(pts, font_size, margin, vector, spread=spread, ring=ring,
+                        spread_y=spread_y, ring_y=ring_y)
     bg = ""
     if background:
         bg = bg_code_layer(w, h, color or p["light"], opacity=bg_opacity,
@@ -327,16 +360,20 @@ aria-label="The letter X drawn with zeros">
 
 def svg_card(grid: list[str], *, animated: bool = False, font_size: float = 14.0,
              margin: float = 26.0, palette: str = DEFAULT_PALETTE,
-             glow: bool = False, vector: bool = True) -> str:
+             glow: bool = False, vector: bool = True,
+             spread: float = 1.0, ring: float = 1.0,
+             spread_y: float | None = None, ring_y: float | None = None) -> str:
     p = PALETTES[palette]
     total = sum(line.count("0") for line in grid)
     if vector:
         nodes, pts = vector_nodes(grid, font_size=font_size, animated=animated,
-                                  total=total)
+                                  total=total, spread=spread, ring=ring,
+                                  spread_y=spread_y, ring_y=ring_y)
     else:
         nodes, pts = text_nodes(grid, font_size=font_size, animated=animated,
                                 total=total)
-    x, y, w, h = extent(pts, font_size, margin, vector)
+    x, y, w, h = extent(pts, font_size, margin, vector, spread=spread, ring=ring,
+                        spread_y=spread_y, ring_y=ring_y)
     style = ""
     if animated:
         style = (
@@ -501,45 +538,56 @@ def glyph_bbox(png_path: str, mode: str = "adaptive", bg_tol: int = 18):
 # --------------------------------------------------------------------------
 # 5. 一档 = 一套文件
 # --------------------------------------------------------------------------
+# 默认档用单排笔画 + 竖长椭圆：远看连成线，近看每个 0 都能分辨。
+# ring / ring_y 分别控制字形横向、纵向大小；spread 拉大横向间距。
+STYLE_LINE = dict(ring=0.68, ring_y=3.30, spread=1.0, spread_y=1.0)
+
 PRESETS = {
-    "std":   dict(rows=19, step=2,   stroke=5),   # ≈1.11:1 —— 默认（窄）
-    "mid":   dict(rows=19, step=2.5, stroke=5),   # ≈1.34:1
-    "wide":  dict(rows=19, step=3,   stroke=5),   # ≈1.58:1
-    "xwide": dict(rows=19, step=3.5, stroke=5),   # ≈1.84:1
-    "xxwide": dict(rows=19, step=4,  stroke=5),   # ≈2.05:1
-    "small": dict(rows=13, step=2,   stroke=4),   # 短版
-    "huge":  dict(rows=25, step=2,   stroke=6),   # 大版
+    "std":   dict(rows=25, step=2, stroke=1),   # ≈1.10:1 —— 默认（单排笔画）
+    "mid":   dict(rows=19, step=2, stroke=5),   # 19 行粗笔画
+    "wide":  dict(rows=19, step=3, stroke=5),   # ≈1.58:1
+    "xwide": dict(rows=19, step=3.5, stroke=5),  # ≈1.84:1
+    "xxwide": dict(rows=19, step=4, stroke=5),  # ≈2.05:1
+    "small": dict(rows=13, step=2, stroke=1),   # 短版
+    "huge":  dict(rows=25, step=2, stroke=1),   # 大版
 }
 
 
 def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
          palette: str = DEFAULT_PALETTE, glow: bool = False,
-         background: bool = False) -> dict:
+         background: bool = False, style: dict | None = None) -> dict:
+    """产出一档的全部文件。
+
+    style 里放 ring / ring_y / spread / spread_y，默认用 STYLE_LINE
+    （单排笔画 + 竖长椭圆，远看连成线、近看是 0）。
+    """
     os.makedirs(outdir, exist_ok=True)
+    st = dict(STYLE_LINE)
+    if style:
+        st.update(style)
 
     def dump(name: str, text: str) -> None:
         with open(os.path.join(outdir, name), "w", encoding="utf-8",
                   newline="\n") as f:
             f.write(text)
 
+    def adaptive(**kw) -> str:
+        return svg_adaptive(grid, palette=palette, **st, **kw)
+
     dump(f"{tag}-ascii.txt", "\n".join(grid) + "\n")
-    dump(f"{tag}-adaptive.svg", svg_adaptive(grid, palette=palette))
+    dump(f"{tag}-adaptive.svg", adaptive())
     # GitHub 会剥离 README 里 SVG 的 <style>，所以给出固定色的两份，
     # 由 README 里的 <picture> + prefers-color-scheme 切换
-    dump(f"{tag}-light.svg",
-         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["light"]))
-    dump(f"{tag}-dark.svg",
-         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["dark"]))
+    dump(f"{tag}-light.svg", adaptive(color=PALETTES[palette]["light"]))
+    dump(f"{tag}-dark.svg", adaptive(color=PALETTES[palette]["dark"]))
     # 带代码背景的版本（背景层不依赖 <style>，GitHub 上同样有效）
     dump(f"{tag}-light-bg.svg",
-         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["light"],
-                      background=True))
+         adaptive(color=PALETTES[palette]["light"], background=True))
     dump(f"{tag}-dark-bg.svg",
-         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["dark"],
-                      background=True))
-    dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow))
-    dump(f"{tag}-card-anim.svg", svg_card(grid, animated=True, palette=palette,
-                                         glow=glow))
+         adaptive(color=PALETTES[palette]["dark"], background=True))
+    dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow, **st))
+    dump(f"{tag}-card-anim.svg",
+         svg_card(grid, animated=True, palette=palette, glow=glow, **st))
 
     info = {
         "tag": tag,
@@ -574,23 +622,40 @@ def report(info: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rows", type=int, default=19)
+    ap.add_argument("--rows", type=int, default=25)
     ap.add_argument("--step", type=float, default=2,
-                    help="每行横向平移列数，越大越宽扁（默认 2.5，可传 2.5/3.5）")
-    ap.add_argument("--stroke", type=int, default=5, help="笔画宽度（0 的个数）")
+                    help="每行横向平移列数，越大越宽扁（默认 2）")
+    ap.add_argument("--stroke", type=int, default=1,
+                    help="笔画宽度（一行里连续 0 的个数），默认 1 = 单排")
+    ap.add_argument("--ring", type=float, default=None,
+                    help="字形横向比例，默认 0.78（配合 ring_y 得到竖长椭圆）")
+    ap.add_argument("--ring-y", type=float, default=None,
+                    help="字形纵向比例，默认 1.85（上下相接，远看连成线）")
+    ap.add_argument("--spread", type=float, default=None, help="横向格距倍数")
+    ap.add_argument("--spread-y", type=float, default=None, help="纵向格距倍数")
     ap.add_argument("--tag", default="x-zeros")
     ap.add_argument("--out", default=None, help="输出目录，默认本目录")
     ap.add_argument("--palette", default=DEFAULT_PALETTE,
                     choices=sorted(PALETTES), help="配色：gray / green / mono")
     ap.add_argument("--glow", action="store_true", help="卡片版加发光（默认不加）")
     ap.add_argument("--all", action="store_true",
-                    help="额外生成 narrow/mid/wide/xwide/small/huge")
+                    help="额外生成 mid/wide/xwide/xxwide/small/huge")
     ap.add_argument("--verify", action="store_true")
     args = ap.parse_args()
 
+    style = {}
+    if args.ring is not None:
+        style["ring"] = args.ring
+    if args.ring_y is not None:
+        style["ring_y"] = args.ring_y
+    if args.spread is not None:
+        style["spread"] = args.spread
+    if args.spread_y is not None:
+        style["spread_y"] = args.spread_y
+
     grid = make_x(args.rows, args.step, args.stroke)
     report(emit(args.tag, grid, args.out or HERE, args.verify,
-                args.palette, args.glow))
+                args.palette, args.glow, style=style))
 
     if args.all:
         for name, cfg in PRESETS.items():
@@ -598,7 +663,7 @@ def main() -> int:
                 continue
             g = make_x(cfg["rows"], cfg["step"], cfg["stroke"])
             inf = emit(name, g, os.path.join(HERE, "variants", name), args.verify,
-                       args.palette, args.glow)
+                       args.palette, args.glow, style=style)
             print("  variants/" + name + ": "
                   f"{inf['rows']}x{inf['cols']} ratio {inf['ratio']}:1 "
                   f"zeros {inf['zeros']}"

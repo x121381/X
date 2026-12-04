@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-由生成好的 ASCII 文件拼出 ASCII.md（全部七档纯文本），
-保证内嵌图与 .txt 文件逐字一致。
-
-README.md 是手写的仓库首页，不由本脚本覆盖。
-
-运行：
-  python make_readme.py
-"""
+"""由生成好的 ASCII 文件拼出 ASCII.md（全部档位纯文本）。"""
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 BLOCKS = [
-    ("x-zeros-ascii.txt", "默认档 std — 19×42，视觉 1.11:1"),
-    ("variants/mid/mid-ascii.txt", "中档 mid — 19×50，1.32:1"),
-    ("variants/wide/wide-ascii.txt", "宽 wide — 19×60，1.58:1"),
-    ("variants/xwide/xwide-ascii.txt", "更宽 xwide — 19×70，1.84:1"),
-    ("variants/xxwide/xxwide-ascii.txt", "很宽 xxwide — 19×78，2.05:1"),
-    ("variants/small/small-ascii.txt", "短版 small — 13×29，1.12:1"),
-    ("variants/huge/huge-ascii.txt", "大版 huge — 25×55，1.10:1"),
+    ("x-zeros-ascii.txt", "默认档 std — 25×50，单排笔画"),
+    ("variants/mid/mid-ascii.txt", "mid — 19×42"),
+    ("variants/wide/wide-ascii.txt", "wide — 19×60"),
+    ("variants/xwide/xwide-ascii.txt", "xwide — 19×70"),
+    ("variants/xxwide/xxwide-ascii.txt", "xxwide — 19×78"),
+    ("variants/small/small-ascii.txt", "small — 13×26"),
+    ("variants/huge/huge-ascii.txt", "huge — 25×50"),
 ]
 
 
@@ -36,7 +28,7 @@ def main() -> int:
 
     doc = f"""# 纯文本版
 
-七档比例的全部 ASCII 图。复制对应代码块贴进 README 即可，
+各档的 ASCII 图。复制对应代码块贴进 README 即可，
 必须用 ```` ```text ```` 包起来 —— 直接当正文贴会因字体不等宽而歪。
 
 返回 [README](./README.md)。
