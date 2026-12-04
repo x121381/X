@@ -208,20 +208,23 @@ def extent(pts, font_size: float, margin: float, vector: bool = True):
 # --------------------------------------------------------------------------
 def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  margin: float = 18.0, palette: str = DEFAULT_PALETTE,
-                 vector: bool = True, inline: bool = False) -> str:
+                 vector: bool = True, inline: bool = False,
+                 color: str | None = None) -> str:
     """透明背景 SVG。
 
     inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
                   适合本地 / GitHub Pages / 自己的站点。
     inline=True ：把颜色写进每个图形的 presentation attribute，不依赖 <style>。
                   GitHub 渲染 README 里的 SVG 时会剥掉样式表，只有这个版本
-                  在 GitHub 上能正确显示；代价是不能跟随主题切换，用一个
-                  深浅底都看得清的中间灰。
+                  在 GitHub 上能正确显示。
+    color       ：指定单一颜色（配合 inline=True 生成固定色版本）。
+                  在 GitHub 上要跟随主题，就用 <picture> 切换 -light / -dark 两个
+                  固定色文件 —— media 查询由浏览器处理，不经过 SVG 样式表。
     """
     p = PALETTES[palette]
-    if inline:
-        color = p.get("mid", p["light"])
-        nodes, pts = vector_nodes(grid, font_size=font_size, color=color)
+    if inline or color:
+        c = color or p.get("mid", p["light"])
+        nodes, pts = vector_nodes(grid, font_size=font_size, color=c)
         group = f'  <g>\n{nodes}\n  </g>'
         style_block = ""
     elif vector:
@@ -454,8 +457,12 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
 
     dump(f"{tag}-ascii.txt", "\n".join(grid) + "\n")
     dump(f"{tag}-adaptive.svg", svg_adaptive(grid, palette=palette))
-    # GitHub 会剥离 README 里 SVG 的 <style>，这个版本把颜色写进内联属性
-    dump(f"{tag}-github.svg", svg_adaptive(grid, palette=palette, inline=True))
+    # GitHub 会剥离 README 里 SVG 的 <style>，所以给出固定色的两份，
+    # 由 README 里的 <picture> + prefers-color-scheme 切换
+    dump(f"{tag}-light.svg",
+         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["light"]))
+    dump(f"{tag}-dark.svg",
+         svg_adaptive(grid, palette=palette, color=PALETTES[palette]["dark"]))
     dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow))
     dump(f"{tag}-card-anim.svg", svg_card(grid, animated=True, palette=palette,
                                          glow=glow))

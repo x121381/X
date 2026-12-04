@@ -3,7 +3,11 @@
 用字符 `0` 拼出来的字母 X。19 行，视觉比例 1.11 : 1，灰色。每个 `0` 是一个矢量椭圆环，不依赖字体。
 
 <p align="center">
-  <img src="./x-zeros-github.svg" alt="X made of zeros" width="280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./x-zeros-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./x-zeros-light.svg">
+    <img src="./x-zeros-light.svg" alt="X made of zeros" width="300">
+  </picture>
 </p>
 
 <p align="center">
@@ -46,8 +50,9 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `x-zeros-github.svg` | **GitHub 上用这个**，颜色写在内联属性里，不依赖 `<style>` |
-| `x-zeros-adaptive.svg` | 自己的站点用这个，`prefers-color-scheme` 自动跟随深浅色 |
+| `x-zeros-light.svg` | 浅色主题用，固定色 `#57606a`，颜色内联不依赖 `<style>` |
+| `x-zeros-dark.svg` | 深色主题用，固定色 `#b1bac4` |
+| `x-zeros-adaptive.svg` | 单文件自动跟随深浅色（靠 `<style>` + media query） |
 | `x-zeros-card.svg` | 深色圆角卡片 + 浅灰渐变字 |
 | `x-zeros-card-anim.svg` | 卡片版 + 逐字点亮动画 |
 | `x-zeros-card.png` | 794×744 横版海报 |
@@ -77,31 +82,60 @@
 
 | 用途 | 色值 |
 | --- | --- |
-| 浅色页面（adaptive） | `#57606a` |
-| 深色页面（adaptive） | `#b1bac4` |
-| GitHub 版（单一中间灰） | `#7d8590` |
+| 浅色主题（`-light.svg`） | `#57606a` |
+| 深色主题（`-dark.svg`） | `#b1bac4` |
+| 单文件自适应（`-adaptive.svg`） | 上面两个值按 media query 切换 |
 | 卡片版渐变 | `#d0d7de → #adbac7 → #8b949e` |
 
-`-adaptive.svg` 里用 `@media (prefers-color-scheme: dark)` 自动切换，
-适合自己的站点 / GitHub Pages。
+### 为什么分 light / dark 两个文件
 
-`-github.svg` 不依赖样式表，用一个深浅底都看得清的中间灰 —— 因为
-**GitHub 渲染 README 里的 SVG 时会剥掉 `<style>`**，样式版在 GitHub 上不生效。
+**GitHub 渲染 README 里的 SVG 时会剥掉 `<style>` 块。** 所以靠
+`@media (prefers-color-scheme: dark)` 写样式的 `-adaptive.svg` 在 GitHub 上
+不生效，颜色会退回默认黑。
+
+绕开的办法是让 **HTML** 决定用哪张图 —— `<picture>` + `prefers-color-scheme`
+由浏览器处理，不经过 SVG 样式表：
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./x-zeros-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./x-zeros-light.svg">
+  <img src="./x-zeros-light.svg" alt="X made of zeros" width="300">
+</picture>
+```
+
+`-light.svg` / `-dark.svg` 把 `fill="none" stroke="<色值>"` 写进每个
+`<ellipse>` 的 presentation attribute，完全没有 `<style>`，所以在 GitHub、
+GitHub Pages、本地浏览器里渲染结果一致。
+
+`-adaptive.svg` 留给自己的站点用 —— 那边不会被剥样式，单文件更省事。
 
 ## 用法
 
-README 里引用：
+GitHub README 里引用（跟随主题）：
 
 ```html
 <p align="center">
-  <img src="./x-zeros-github.svg" alt="X made of zeros" width="280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"  srcset="./x-zeros-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./x-zeros-light.svg">
+    <img src="./x-zeros-light.svg" alt="X made of zeros" width="300">
+  </picture>
+</p>
+```
+
+不需要跟随主题时，直接用单张：
+
+```html
+<p align="center">
+  <img src="./x-zeros-light.svg" alt="X made of zeros" width="300">
 </p>
 ```
 
 raw 直链：
 
 ```markdown
-![X made of zeros](https://raw.githubusercontent.com/x121381/X/main/x-zeros-github.svg)
+![X made of zeros](https://raw.githubusercontent.com/x121381/X/main/x-zeros-light.svg)
 ```
 
 ## 自己改
