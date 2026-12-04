@@ -1,0 +1,439 @@
+﻿#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+用字符 0 拼出字母 X。
+
+核心是整数步长：每往下一行，笔画精确横向平移 STEP 列。
+用整数而不是浮点斜率，笔画宽度全程恒定，不会出现 3~6 个 0 忽宽忽窄的抖动。
+
+  python gen_x.py                    默认档（19 行，step=4，约 2.0:1）
+  python gen_x.py --all              额外生成 step=3/5 与短版
+  python gen_x.py --step 5 --stroke 6  更宽更粗
+  python gen_x.py --rows 15 --step 3 --tag t15
+  python gen_x.py --verify           渲染并按原生尺寸报告四周留白
+
+每档产出四个文件（<tag> 为前缀）：
+  <tag>-adaptive.svg   透明背景，GitHub 浅色深绿 / 深色亮绿
+  <tag>-card.svg       深色圆角卡片 + 绿色发光
+  <tag>-card-anim.svg  卡片版 + 逐字点亮
+  <tag>-ascii.txt      纯文本版
+"""
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+]
+
+FONT_STACK = (
+    "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,"
+    "'Liberation Mono',monospace"
+)
+
+# 等宽字体：0 的 advance ≈ 0.6em，行高按 1.2em 排
+CW_RATIO = 0.6
+LH_RATIO = 1.2
+
+# 配色：light / dark 两套取自 GitHub 原生中性色，card 用深底板 + 字色渐变
+PALETTES = {
+    "gray": {
+        "light": "#57606a",
+        "dark": "#b1bac4",
+        "card_stops": ("#d0d7de", "#adbac7", "#8b949e"),
+        "glow": "#adbac7",
+        "card_bg": ("#0d1117", "#161b22"),
+        "border": "#30363d",
+    },
+    "green": {
+        "light": "#1f883d",
+        "dark": "#39d353",
+        "card_stops": ("#7ee787", "#39d353", "#26a641"),
+        "glow": "#39d353",
+        "card_bg": ("#0d1117", "#161b22"),
+        "border": "#30363d",
+    },
+    "mono": {
+        "light": "#1f2328",
+        "dark": "#e6edf3",
+        "card_stops": ("#ffffff", "#e6edf3", "#b1bac4"),
+        "glow": "#e6edf3",
+        "card_bg": ("#0d1117", "#161b22"),
+        "border": "#30363d",
+    },
+}
+DEFAULT_PALETTE = "gray"
+
+
+# --------------------------------------------------------------------------
+# 1. 网格：整数步长，笔画恒定
+# --------------------------------------------------------------------------
+def make_x(rows: int = 19, step: float = 2.5, stroke: int = 5) -> list[str]:
+    """返回 rows 行字符串。
+
+    step    每下行横向平移的列数 —— 决定 X 的宽窄。可传半整数（2.5 / 3.5），
+            步长取整后笔画宽度依然恒定，只是相邻行的横向差在 2、3 之间交替，
+            视觉上仍是等距斜线。
+    stroke  笔画宽度（0 的个数）—— 决定粗细
+
+    宽高比 ≈ step / 2：step 2 → 1.1:1，2.5 → 1.35:1，3 → 1.6:1，4 → 2.1:1
+    """
+    if rows < 3:
+        rows = 3
+    if rows % 2 == 0:
+        rows += 1
+    cy = (rows - 1) // 2
+    max_off = int(round(cy * step))
+    cols = max_off * 2 + stroke + 2
+    cx = (cols - 1) / 2.0
+    half = (stroke - 1) / 2.0
+
+    out: list[str] = []
+    for r in range(rows):
+        off = int(round(abs(r - cy) * step))
+        buf = [" "] * cols
+        for center in (cx + off, cx - off):
+            lo = int(round(center - half))
+            for k in range(lo, lo + stroke):
+                if 0 <= k < cols:
+                    buf[k] = "0"
+        out.append("".join(buf).rstrip())
+    return out
+
+
+def visual_ratio(grid: list[str]) -> float:
+    """屏幕上的实际宽高比。"""
+    return (max(len(l) for l in grid) * CW_RATIO) / (len(grid) * LH_RATIO)
+
+
+# --------------------------------------------------------------------------
+# 2. 网格 -> <text> 节点
+# --------------------------------------------------------------------------
+def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
+               total: int = 0):
+    cw = font_size * CW_RATIO
+    lh = font_size * LH_RATIO
+    parts: list[str] = []
+    pts: list[tuple[float, float]] = []
+    idx = 0
+    for i, line in enumerate(grid):
+        y = i * lh + lh * 0.78
+        for j, ch in enumerate(line):
+            if ch != "0":
+                continue
+            x = j * cw + cw / 2
+            pts.append((x, y))
+            if animated:
+                delay = round((idx / total) * 1.6, 3) if total else 0
+                parts.append(f'    <text class="z" style="animation-delay:{delay}s" '
+                             f'x="{x:.2f}" y="{y:.2f}">0</text>')
+            else:
+                parts.append(f'    <text x="{x:.2f}" y="{y:.2f}">0</text>')
+            idx += 1
+    return "\n".join(parts), pts
+
+
+def extent(pts, font_size: float, margin: float):
+    """由文字节点实际范围算 viewBox，四周留白一致、不裁切。"""
+    cw = font_size * CW_RATIO
+    left = min(x for x, _ in pts) - cw / 2
+    right = max(x for x, _ in pts) + cw / 2
+    top = min(y for _, y in pts) - font_size * 0.80
+    bottom = max(y for _, y in pts) + font_size * 0.20
+    return (left - margin, top - margin,
+            (right - left) + margin * 2, (bottom - top) + margin * 2)
+
+
+# --------------------------------------------------------------------------
+# 3. 三种 SVG
+# --------------------------------------------------------------------------
+def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
+                 margin: float = 18.0, palette: str = DEFAULT_PALETTE) -> str:
+    p = PALETTES[palette]
+    nodes, pts = text_nodes(grid, font_size=font_size)
+    x, y, w, h = extent(pts, font_size, margin)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
+height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
+aria-label="The letter X drawn with zeros">
+  <title>X made of 0</title>
+  <style>
+    .z {{ fill: {p['light']}; }}
+    @media (prefers-color-scheme: dark) {{ .z {{ fill: {p['dark']}; }} }}
+  </style>
+  <g class="z" font-family="{FONT_STACK}" font-size="{font_size}" \
+font-weight="700" text-anchor="middle">
+{nodes}
+  </g>
+</svg>
+"""
+
+
+def svg_card(grid: list[str], *, animated: bool = False, font_size: float = 14.0,
+             margin: float = 26.0, palette: str = DEFAULT_PALETTE,
+             glow: bool = False) -> str:
+    p = PALETTES[palette]
+    total = sum(line.count("0") for line in grid)
+    nodes, pts = text_nodes(grid, font_size=font_size, animated=animated, total=total)
+    x, y, w, h = extent(pts, font_size, margin)
+    style = ""
+    if animated:
+        style = (
+            "  <style>\n"
+            "    .z { opacity: 0; animation: pop .45s ease-out forwards; }\n"
+            "    @keyframes pop { from { opacity: 0 } to { opacity: 1 } }\n"
+            "  </style>\n"
+        )
+    stops = "".join(
+        f'<stop offset="{off}" stop-color="{col}"/>'
+        for off, col in zip(("0%", "50%", "100%"), p["card_stops"])
+    )
+    glow_filter = ""
+    glow_attr = ""
+    if glow:
+        glow_filter = f"""    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+"""
+        glow_attr = ' filter="url(#glow)"'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
+height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
+aria-label="The letter X drawn with zeros">
+  <title>X made of 0</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{p['card_bg'][0]}"/>\
+<stop offset="100%" stop-color="{p['card_bg'][1]}"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>
+{glow_filter}  </defs>
+  <rect x="{x + 0.5:.2f}" y="{y + 0.5:.2f}" width="{w - 1:.2f}" height="{h - 1:.2f}" \
+rx="14" fill="url(#bg)" stroke="{p['border']}"/>
+{style}  <g fill="url(#fg)"{glow_attr} font-family="{FONT_STACK}" \
+font-size="{font_size}" font-weight="700" text-anchor="middle">
+{nodes}
+  </g>
+</svg>
+"""
+
+
+# --------------------------------------------------------------------------
+# 4. 渲染与自检
+# --------------------------------------------------------------------------
+def find_edge() -> str | None:
+    for p in EDGE_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def svg_size(svg_path: str):
+    try:
+        with open(svg_path, encoding="utf-8") as f:
+            head = f.readline()
+    except OSError:
+        return None
+    m = re.search(r'width="(\d+)"\s+height="(\d+)"', head)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def render(svg_path: str, png_path: str, size=None,
+           vtb: int | None = None, bg: str | None = None) -> bool:
+    """用 Edge 无头截图。
+
+    直接把 .svg 当页面打开时，浏览器会把视口高度截到内容高度，导致下半部分
+    空白被裁掉、量边距失真。所以统一包一层 HTML，把 img 钉成精确像素尺寸；
+    同时把窗口开大一圈（--headless=old 的视口高度会被浏览器界面占掉一部分），
+    截完再裁回 (w, h)。
+    """
+    edge = find_edge()
+    if not edge:
+        return False
+    if size is None:
+        size = svg_size(svg_path) or (480, 480)
+    w, h = size
+    win_w, win_h = w + 40, h + 240
+    page = os.path.join(os.path.dirname(png_path), "_render.html")
+    with open(page, "w", encoding="utf-8") as f:
+        f.write(
+            "<!doctype html><html><head><meta charset=\"utf-8\"><style>"
+            "html,body{margin:0;padding:0;background:transparent;overflow:hidden}"
+            f"img{{display:block;width:{w}px;height:{h}px}}"
+            f"</style></head><body><img src=\"file:///{svg_path.replace(chr(92), '/')}\">"
+            "</body></html>"
+        )
+    raw = png_path + ".raw.png"
+    cmd = [edge, "--headless=old", "--disable-gpu", "--hide-scrollbars",
+           f"--screenshot={raw}", f"--window-size={win_w},{win_h}"]
+    if bg:
+        cmd.append(f"--default-background-color={bg}")
+    if vtb:
+        cmd.append(f"--virtual-time-budget={vtb}")
+    cmd.append("file:///" + page.replace("\\", "/"))
+    try:
+        subprocess.run(cmd, capture_output=True, timeout=120)
+    finally:
+        try:
+            os.remove(page)
+        except OSError:
+            pass
+    if not os.path.exists(raw):
+        return False
+    try:
+        from PIL import Image
+        with Image.open(raw) as im:
+            im.crop((0, 0, min(w, im.width), min(h, im.height))).save(png_path)
+    except Exception:
+        os.replace(raw, png_path)
+        return True
+    finally:
+        try:
+            os.remove(raw)
+        except OSError:
+            pass
+    return os.path.exists(png_path)
+
+
+def glyph_bbox(png_path: str, mode: str = "adaptive", bg_tol: int = 18):
+    """找字形包围盒，适配任意配色。
+
+    mode="adaptive"：透明/白底，取四角像素为背景，与背景差异大的算字形。
+    mode="card"    ：深色底板铺满画布，取亮度阈值把浅色字形从暗底板里分出来。
+    """
+    try:
+        from PIL import Image
+    except Exception:
+        return None
+    im = Image.open(png_path).convert("RGB")
+    w, h = im.size
+    px = im.load()
+
+    def is_glyph(x: int, y: int) -> bool:
+        r, g, b = px[x, y]
+        if mode == "card":
+            # 底板 #0d1117~#161b22 亮度 <30，字形 #8b949e~#f0f6fc 亮度 100~250。
+            # 圆角处的透明像素会被渲染成白色，靠外圈 inset 排除。
+            lum = (r * 299 + g * 587 + b * 114) // 1000
+            return 100 < lum < 250
+        bg = px[0, 0]
+        return (abs(r - bg[0]) > bg_tol or abs(g - bg[1]) > bg_tol
+                or abs(b - bg[2]) > bg_tol)
+
+    inset = 16 if mode == "card" else 0
+    xs: list[int] = []
+    ys: list[int] = []
+    for y in range(inset, h - inset):
+        for x in range(inset, w - inset):
+            if is_glyph(x, y):
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        return None
+    return min(xs), min(ys), max(xs), max(ys), w, h
+
+
+# --------------------------------------------------------------------------
+# 5. 一档 = 一套文件
+# --------------------------------------------------------------------------
+PRESETS = {
+    "std":   dict(rows=19, step=2,   stroke=5),   # ≈1.11:1 —— 默认（窄）
+    "mid":   dict(rows=19, step=2.5, stroke=5),   # ≈1.34:1
+    "wide":  dict(rows=19, step=3,   stroke=5),   # ≈1.58:1
+    "xwide": dict(rows=19, step=3.5, stroke=5),   # ≈1.84:1
+    "xxwide": dict(rows=19, step=4,  stroke=5),   # ≈2.05:1
+    "small": dict(rows=13, step=2,   stroke=4),   # 短版
+    "huge":  dict(rows=25, step=2,   stroke=6),   # 大版
+}
+
+
+def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
+         palette: str = DEFAULT_PALETTE, glow: bool = False) -> dict:
+    os.makedirs(outdir, exist_ok=True)
+
+    def dump(name: str, text: str) -> None:
+        with open(os.path.join(outdir, name), "w", encoding="utf-8",
+                  newline="\n") as f:
+            f.write(text)
+
+    dump(f"{tag}-ascii.txt", "\n".join(grid) + "\n")
+    dump(f"{tag}-adaptive.svg", svg_adaptive(grid, palette=palette))
+    dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow))
+    dump(f"{tag}-card-anim.svg", svg_card(grid, animated=True, palette=palette,
+                                         glow=glow))
+
+    info = {
+        "tag": tag,
+        "rows": len(grid),
+        "cols": max(len(line) for line in grid),
+        "ratio": round(visual_ratio(grid), 2),
+        "zeros": sum(line.count("0") for line in grid),
+        "palette": palette,
+    }
+    if verify:
+        with tempfile.TemporaryDirectory() as td:
+            for name, mode in ((f"{tag}-adaptive.svg", "adaptive"),
+                               (f"{tag}-card.svg", "card")):
+                shot = os.path.join(td, name.replace(".svg", ".png"))
+                if not render(os.path.join(outdir, name), shot):
+                    info["verify"] = "renderer unavailable"
+                    continue
+                bb = glyph_bbox(shot, mode)
+                if not bb:
+                    info["verify"] = "no glyph pixels"
+                    continue
+                x0, y0, x1, y1, w, h = bb
+                info["margins"] = (x0, w - 1 - x1, y0, h - 1 - y1)
+    return info
+
+
+def report(info: dict) -> None:
+    print(f"  {info['tag']}: {info['rows']}x{info['cols']} "
+          f"ratio {info['ratio']}:1 zeros {info['zeros']}"
+          + (f" margins {info['margins']}" if "margins" in info else ""))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rows", type=int, default=19)
+    ap.add_argument("--step", type=float, default=2,
+                    help="每行横向平移列数，越大越宽扁（默认 2.5，可传 2.5/3.5）")
+    ap.add_argument("--stroke", type=int, default=5, help="笔画宽度（0 的个数）")
+    ap.add_argument("--tag", default="x-zeros")
+    ap.add_argument("--out", default=None, help="输出目录，默认本目录")
+    ap.add_argument("--palette", default=DEFAULT_PALETTE,
+                    choices=sorted(PALETTES), help="配色：gray / green / mono")
+    ap.add_argument("--glow", action="store_true", help="卡片版加发光（默认不加）")
+    ap.add_argument("--all", action="store_true",
+                    help="额外生成 narrow/mid/wide/xwide/small/huge")
+    ap.add_argument("--verify", action="store_true")
+    args = ap.parse_args()
+
+    grid = make_x(args.rows, args.step, args.stroke)
+    report(emit(args.tag, grid, args.out or HERE, args.verify,
+                args.palette, args.glow))
+
+    if args.all:
+        for name, cfg in PRESETS.items():
+            if name == "std":
+                continue
+            g = make_x(cfg["rows"], cfg["step"], cfg["stroke"])
+            inf = emit(name, g, os.path.join(HERE, "variants", name), args.verify,
+                       args.palette, args.glow)
+            print("  variants/" + name + ": "
+                  f"{inf['rows']}x{inf['cols']} ratio {inf['ratio']}:1 "
+                  f"zeros {inf['zeros']}"
+                  + (f" margins {inf['margins']}" if "margins" in inf else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

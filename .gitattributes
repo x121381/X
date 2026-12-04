@@ -1,0 +1,10 @@
+# 统一用 LF，避免 Windows 下 CRLF 把 SVG / ASCII 图弄脏
+* text=auto eol=lf
+
+*.svg  text eol=lf
+*.txt  text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.html text eol=lf
+
+*.png  binary
