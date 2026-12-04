@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="397" height="372" viewBox="-17.60 -26.00 396.40 371.20" role="img" aria-label="The letter X drawn with zeros">
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="372" viewBox="-17.60 -26.00 463.60 371.20" role="img" aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -6,194 +6,194 @@
     </linearGradient>
     <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d0d7de"/><stop offset="50%" stop-color="#adbac7"/><stop offset="100%" stop-color="#8b949e"/></linearGradient>
   </defs>
-  <rect x="-17.10" y="-25.50" width="395.40" height="370.20" rx="14" fill="url(#bg)" stroke="#30363d"/>
+  <rect x="-17.10" y="-25.50" width="462.60" height="370.20" rx="14" fill="url(#bg)" stroke="#30363d"/>
   <style>
     .z { opacity: 0; animation: pop .45s ease-out forwards; }
     @keyframes pop { from { opacity: 0 } to { opacity: 1 } }
   </style>
   <g class="z" fill="none" stroke="url(#fg)">
-    <g class="z" style="animation-delay:0.0s" ><ellipse  cx="12.60" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="10.77" y1="5.07" x2="14.43" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.009s" ><ellipse  cx="21.00" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="19.17" y1="5.07" x2="22.83" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.017s" ><ellipse  cx="29.40" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="27.57" y1="5.07" x2="31.23" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.026s" ><ellipse  cx="37.80" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="35.97" y1="5.07" x2="39.63" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.035s" ><ellipse  cx="46.20" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="5.07" x2="48.03" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.044s" ><ellipse  cx="315.00" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="5.07" x2="316.83" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.052s" ><ellipse  cx="323.40" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="321.57" y1="5.07" x2="325.23" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.061s" ><ellipse  cx="331.80" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="329.97" y1="5.07" x2="333.63" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.07s" ><ellipse  cx="340.20" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="338.37" y1="5.07" x2="342.03" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.079s" ><ellipse  cx="348.60" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="346.77" y1="5.07" x2="350.43" y2="11.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.087s" ><ellipse  cx="29.40" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="27.57" y1="21.87" x2="31.23" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.096s" ><ellipse  cx="37.80" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="35.97" y1="21.87" x2="39.63" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.105s" ><ellipse  cx="46.20" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="21.87" x2="48.03" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.114s" ><ellipse  cx="54.60" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="52.77" y1="21.87" x2="56.43" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.122s" ><ellipse  cx="63.00" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="21.87" x2="64.83" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.131s" ><ellipse  cx="298.20" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="21.87" x2="300.03" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.14s" ><ellipse  cx="306.60" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="304.77" y1="21.87" x2="308.43" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.149s" ><ellipse  cx="315.00" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="21.87" x2="316.83" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.157s" ><ellipse  cx="323.40" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="321.57" y1="21.87" x2="325.23" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.166s" ><ellipse  cx="331.80" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="329.97" y1="21.87" x2="333.63" y2="28.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.175s" ><ellipse  cx="46.20" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="38.67" x2="48.03" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.184s" ><ellipse  cx="54.60" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="52.77" y1="38.67" x2="56.43" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.192s" ><ellipse  cx="63.00" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="38.67" x2="64.83" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.201s" ><ellipse  cx="71.40" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="69.57" y1="38.67" x2="73.23" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.21s" ><ellipse  cx="79.80" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="38.67" x2="81.63" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.219s" ><ellipse  cx="281.40" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="38.67" x2="283.23" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.227s" ><ellipse  cx="289.80" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="287.97" y1="38.67" x2="291.63" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.236s" ><ellipse  cx="298.20" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="38.67" x2="300.03" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.245s" ><ellipse  cx="306.60" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="304.77" y1="38.67" x2="308.43" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.254s" ><ellipse  cx="315.00" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="38.67" x2="316.83" y2="45.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.262s" ><ellipse  cx="63.00" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="55.47" x2="64.83" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.271s" ><ellipse  cx="71.40" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="69.57" y1="55.47" x2="73.23" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.28s" ><ellipse  cx="79.80" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="55.47" x2="81.63" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.289s" ><ellipse  cx="88.20" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="86.37" y1="55.47" x2="90.03" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.297s" ><ellipse  cx="96.60" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="55.47" x2="98.43" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.306s" ><ellipse  cx="264.60" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="55.47" x2="266.43" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.315s" ><ellipse  cx="273.00" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="271.17" y1="55.47" x2="274.83" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.323s" ><ellipse  cx="281.40" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="55.47" x2="283.23" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.332s" ><ellipse  cx="289.80" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="287.97" y1="55.47" x2="291.63" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.341s" ><ellipse  cx="298.20" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="55.47" x2="300.03" y2="62.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.35s" ><ellipse  cx="79.80" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="72.27" x2="81.63" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.358s" ><ellipse  cx="88.20" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="86.37" y1="72.27" x2="90.03" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.367s" ><ellipse  cx="96.60" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="72.27" x2="98.43" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.376s" ><ellipse  cx="105.00" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="103.17" y1="72.27" x2="106.83" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.385s" ><ellipse  cx="113.40" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="72.27" x2="115.23" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.393s" ><ellipse  cx="247.80" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="72.27" x2="249.63" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.402s" ><ellipse  cx="256.20" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="254.37" y1="72.27" x2="258.03" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.411s" ><ellipse  cx="264.60" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="72.27" x2="266.43" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.42s" ><ellipse  cx="273.00" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="271.17" y1="72.27" x2="274.83" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.428s" ><ellipse  cx="281.40" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="72.27" x2="283.23" y2="78.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.437s" ><ellipse  cx="96.60" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="89.07" x2="98.43" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.446s" ><ellipse  cx="105.00" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="103.17" y1="89.07" x2="106.83" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.455s" ><ellipse  cx="113.40" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="89.07" x2="115.23" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.463s" ><ellipse  cx="121.80" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="119.97" y1="89.07" x2="123.63" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.472s" ><ellipse  cx="130.20" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="89.07" x2="132.03" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.481s" ><ellipse  cx="231.00" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="89.07" x2="232.83" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.49s" ><ellipse  cx="239.40" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="237.57" y1="89.07" x2="241.23" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.498s" ><ellipse  cx="247.80" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="89.07" x2="249.63" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.507s" ><ellipse  cx="256.20" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="254.37" y1="89.07" x2="258.03" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.516s" ><ellipse  cx="264.60" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="89.07" x2="266.43" y2="95.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.525s" ><ellipse  cx="113.40" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="105.87" x2="115.23" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.533s" ><ellipse  cx="121.80" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="119.97" y1="105.87" x2="123.63" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.542s" ><ellipse  cx="130.20" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="105.87" x2="132.03" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.551s" ><ellipse  cx="138.60" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="136.77" y1="105.87" x2="140.43" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.56s" ><ellipse  cx="147.00" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="105.87" x2="148.83" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.568s" ><ellipse  cx="214.20" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="105.87" x2="216.03" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.577s" ><ellipse  cx="222.60" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="220.77" y1="105.87" x2="224.43" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.586s" ><ellipse  cx="231.00" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="105.87" x2="232.83" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.595s" ><ellipse  cx="239.40" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="237.57" y1="105.87" x2="241.23" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.603s" ><ellipse  cx="247.80" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="105.87" x2="249.63" y2="112.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.612s" ><ellipse  cx="130.20" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="122.67" x2="132.03" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.621s" ><ellipse  cx="138.60" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="136.77" y1="122.67" x2="140.43" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.63s" ><ellipse  cx="147.00" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="122.67" x2="148.83" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.638s" ><ellipse  cx="155.40" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="153.57" y1="122.67" x2="157.23" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.647s" ><ellipse  cx="163.80" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="161.97" y1="122.67" x2="165.63" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.656s" ><ellipse  cx="197.40" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="195.57" y1="122.67" x2="199.23" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.664s" ><ellipse  cx="205.80" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="203.97" y1="122.67" x2="207.63" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.673s" ><ellipse  cx="214.20" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="122.67" x2="216.03" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.682s" ><ellipse  cx="222.60" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="220.77" y1="122.67" x2="224.43" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.691s" ><ellipse  cx="231.00" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="122.67" x2="232.83" y2="129.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.699s" ><ellipse  cx="147.00" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="139.47" x2="148.83" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.708s" ><ellipse  cx="155.40" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="153.57" y1="139.47" x2="157.23" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.717s" ><ellipse  cx="163.80" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="161.97" y1="139.47" x2="165.63" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.726s" ><ellipse  cx="172.20" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="170.37" y1="139.47" x2="174.03" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.734s" ><ellipse  cx="180.60" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="178.77" y1="139.47" x2="182.43" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.743s" ><ellipse  cx="189.00" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="187.17" y1="139.47" x2="190.83" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.752s" ><ellipse  cx="197.40" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="195.57" y1="139.47" x2="199.23" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.761s" ><ellipse  cx="205.80" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="203.97" y1="139.47" x2="207.63" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.769s" ><ellipse  cx="214.20" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="139.47" x2="216.03" y2="146.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.778s" ><ellipse  cx="163.80" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="161.97" y1="156.27" x2="165.63" y2="162.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.787s" ><ellipse  cx="172.20" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="170.37" y1="156.27" x2="174.03" y2="162.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.796s" ><ellipse  cx="180.60" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="178.77" y1="156.27" x2="182.43" y2="162.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.804s" ><ellipse  cx="189.00" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="187.17" y1="156.27" x2="190.83" y2="162.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.813s" ><ellipse  cx="197.40" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="195.57" y1="156.27" x2="199.23" y2="162.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.822s" ><ellipse  cx="147.00" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="173.07" x2="148.83" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.831s" ><ellipse  cx="155.40" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="153.57" y1="173.07" x2="157.23" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.839s" ><ellipse  cx="163.80" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="161.97" y1="173.07" x2="165.63" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.848s" ><ellipse  cx="172.20" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="170.37" y1="173.07" x2="174.03" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.857s" ><ellipse  cx="180.60" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="178.77" y1="173.07" x2="182.43" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.866s" ><ellipse  cx="189.00" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="187.17" y1="173.07" x2="190.83" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.874s" ><ellipse  cx="197.40" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="195.57" y1="173.07" x2="199.23" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.883s" ><ellipse  cx="205.80" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="203.97" y1="173.07" x2="207.63" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.892s" ><ellipse  cx="214.20" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="173.07" x2="216.03" y2="179.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.901s" ><ellipse  cx="130.20" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="189.87" x2="132.03" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.909s" ><ellipse  cx="138.60" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="136.77" y1="189.87" x2="140.43" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.918s" ><ellipse  cx="147.00" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="189.87" x2="148.83" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.927s" ><ellipse  cx="155.40" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="153.57" y1="189.87" x2="157.23" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.936s" ><ellipse  cx="163.80" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="161.97" y1="189.87" x2="165.63" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.944s" ><ellipse  cx="197.40" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="195.57" y1="189.87" x2="199.23" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.953s" ><ellipse  cx="205.80" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="203.97" y1="189.87" x2="207.63" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.962s" ><ellipse  cx="214.20" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="189.87" x2="216.03" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.97s" ><ellipse  cx="222.60" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="220.77" y1="189.87" x2="224.43" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.979s" ><ellipse  cx="231.00" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="189.87" x2="232.83" y2="196.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.988s" ><ellipse  cx="113.40" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="206.67" x2="115.23" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:0.997s" ><ellipse  cx="121.80" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="119.97" y1="206.67" x2="123.63" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.005s" ><ellipse  cx="130.20" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="206.67" x2="132.03" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.014s" ><ellipse  cx="138.60" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="136.77" y1="206.67" x2="140.43" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.023s" ><ellipse  cx="147.00" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="145.17" y1="206.67" x2="148.83" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.032s" ><ellipse  cx="214.20" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="212.37" y1="206.67" x2="216.03" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.04s" ><ellipse  cx="222.60" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="220.77" y1="206.67" x2="224.43" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.049s" ><ellipse  cx="231.00" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="206.67" x2="232.83" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.058s" ><ellipse  cx="239.40" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="237.57" y1="206.67" x2="241.23" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.067s" ><ellipse  cx="247.80" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="206.67" x2="249.63" y2="213.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.075s" ><ellipse  cx="96.60" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="223.47" x2="98.43" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.084s" ><ellipse  cx="105.00" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="103.17" y1="223.47" x2="106.83" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.093s" ><ellipse  cx="113.40" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="223.47" x2="115.23" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.102s" ><ellipse  cx="121.80" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="119.97" y1="223.47" x2="123.63" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.11s" ><ellipse  cx="130.20" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="128.37" y1="223.47" x2="132.03" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.119s" ><ellipse  cx="231.00" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="229.17" y1="223.47" x2="232.83" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.128s" ><ellipse  cx="239.40" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="237.57" y1="223.47" x2="241.23" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.137s" ><ellipse  cx="247.80" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="223.47" x2="249.63" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.145s" ><ellipse  cx="256.20" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="254.37" y1="223.47" x2="258.03" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.154s" ><ellipse  cx="264.60" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="223.47" x2="266.43" y2="230.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.163s" ><ellipse  cx="79.80" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="240.27" x2="81.63" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.172s" ><ellipse  cx="88.20" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="86.37" y1="240.27" x2="90.03" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.18s" ><ellipse  cx="96.60" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="240.27" x2="98.43" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.189s" ><ellipse  cx="105.00" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="103.17" y1="240.27" x2="106.83" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.198s" ><ellipse  cx="113.40" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="111.57" y1="240.27" x2="115.23" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.207s" ><ellipse  cx="247.80" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="245.97" y1="240.27" x2="249.63" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.215s" ><ellipse  cx="256.20" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="254.37" y1="240.27" x2="258.03" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.224s" ><ellipse  cx="264.60" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="240.27" x2="266.43" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.233s" ><ellipse  cx="273.00" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="271.17" y1="240.27" x2="274.83" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.242s" ><ellipse  cx="281.40" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="240.27" x2="283.23" y2="246.93" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.25s" ><ellipse  cx="63.00" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="257.07" x2="64.83" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.259s" ><ellipse  cx="71.40" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="69.57" y1="257.07" x2="73.23" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.268s" ><ellipse  cx="79.80" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="257.07" x2="81.63" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.277s" ><ellipse  cx="88.20" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="86.37" y1="257.07" x2="90.03" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.285s" ><ellipse  cx="96.60" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="94.77" y1="257.07" x2="98.43" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.294s" ><ellipse  cx="264.60" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="262.77" y1="257.07" x2="266.43" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.303s" ><ellipse  cx="273.00" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="271.17" y1="257.07" x2="274.83" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.311s" ><ellipse  cx="281.40" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="257.07" x2="283.23" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.32s" ><ellipse  cx="289.80" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="287.97" y1="257.07" x2="291.63" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.329s" ><ellipse  cx="298.20" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="257.07" x2="300.03" y2="263.73" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.338s" ><ellipse  cx="46.20" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="273.87" x2="48.03" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.346s" ><ellipse  cx="54.60" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="52.77" y1="273.87" x2="56.43" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.355s" ><ellipse  cx="63.00" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="273.87" x2="64.83" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.364s" ><ellipse  cx="71.40" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="69.57" y1="273.87" x2="73.23" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.373s" ><ellipse  cx="79.80" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="77.97" y1="273.87" x2="81.63" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.381s" ><ellipse  cx="281.40" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="279.57" y1="273.87" x2="283.23" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.39s" ><ellipse  cx="289.80" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="287.97" y1="273.87" x2="291.63" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.399s" ><ellipse  cx="298.20" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="273.87" x2="300.03" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.408s" ><ellipse  cx="306.60" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="304.77" y1="273.87" x2="308.43" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.416s" ><ellipse  cx="315.00" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="273.87" x2="316.83" y2="280.53" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.425s" ><ellipse  cx="29.40" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="27.57" y1="290.67" x2="31.23" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.434s" ><ellipse  cx="37.80" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="35.97" y1="290.67" x2="39.63" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.443s" ><ellipse  cx="46.20" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="290.67" x2="48.03" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.451s" ><ellipse  cx="54.60" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="52.77" y1="290.67" x2="56.43" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.46s" ><ellipse  cx="63.00" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="61.17" y1="290.67" x2="64.83" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.469s" ><ellipse  cx="298.20" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="296.37" y1="290.67" x2="300.03" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.478s" ><ellipse  cx="306.60" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="304.77" y1="290.67" x2="308.43" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.486s" ><ellipse  cx="315.00" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="290.67" x2="316.83" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.495s" ><ellipse  cx="323.40" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="321.57" y1="290.67" x2="325.23" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.504s" ><ellipse  cx="331.80" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="329.97" y1="290.67" x2="333.63" y2="297.33" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.513s" ><ellipse  cx="12.60" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="10.77" y1="307.47" x2="14.43" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.521s" ><ellipse  cx="21.00" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="19.17" y1="307.47" x2="22.83" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.53s" ><ellipse  cx="29.40" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="27.57" y1="307.47" x2="31.23" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.539s" ><ellipse  cx="37.80" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="35.97" y1="307.47" x2="39.63" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.548s" ><ellipse  cx="46.20" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="44.37" y1="307.47" x2="48.03" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.556s" ><ellipse  cx="315.00" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="313.17" y1="307.47" x2="316.83" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.565s" ><ellipse  cx="323.40" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="321.57" y1="307.47" x2="325.23" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.574s" ><ellipse  cx="331.80" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="329.97" y1="307.47" x2="333.63" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.583s" ><ellipse  cx="340.20" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="338.37" y1="307.47" x2="342.03" y2="314.13" stroke-width="1.26"/></g>
-    <g class="z" style="animation-delay:1.591s" ><ellipse  cx="348.60" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/><line  x1="346.77" y1="307.47" x2="350.43" y2="314.13" stroke-width="1.26"/></g>
+    <ellipse class="z" style="animation-delay:0.0s"  cx="12.60" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.009s"  cx="21.00" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.017s"  cx="29.40" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.026s"  cx="37.80" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.035s"  cx="46.20" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.044s"  cx="382.20" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.052s"  cx="390.60" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.061s"  cx="399.00" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.07s"  cx="407.40" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.079s"  cx="415.80" cy="8.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.087s"  cx="29.40" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.096s"  cx="37.80" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.105s"  cx="46.20" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.114s"  cx="54.60" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.122s"  cx="63.00" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.131s"  cx="365.40" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.14s"  cx="373.80" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.149s"  cx="382.20" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.157s"  cx="390.60" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.166s"  cx="399.00" cy="25.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.175s"  cx="46.20" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.184s"  cx="54.60" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.192s"  cx="63.00" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.201s"  cx="71.40" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.21s"  cx="79.80" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.219s"  cx="348.60" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.227s"  cx="357.00" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.236s"  cx="365.40" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.245s"  cx="373.80" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.254s"  cx="382.20" cy="42.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.262s"  cx="71.40" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.271s"  cx="79.80" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.28s"  cx="88.20" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.289s"  cx="96.60" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.297s"  cx="105.00" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.306s"  cx="323.40" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.315s"  cx="331.80" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.323s"  cx="340.20" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.332s"  cx="348.60" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.341s"  cx="357.00" cy="58.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.35s"  cx="96.60" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.358s"  cx="105.00" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.367s"  cx="113.40" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.376s"  cx="121.80" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.385s"  cx="130.20" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.393s"  cx="298.20" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.402s"  cx="306.60" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.411s"  cx="315.00" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.42s"  cx="323.40" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.428s"  cx="331.80" cy="75.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.437s"  cx="113.40" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.446s"  cx="121.80" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.455s"  cx="130.20" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.463s"  cx="138.60" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.472s"  cx="147.00" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.481s"  cx="281.40" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.49s"  cx="289.80" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.498s"  cx="298.20" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.507s"  cx="306.60" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.516s"  cx="315.00" cy="92.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.525s"  cx="130.20" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.533s"  cx="138.60" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.542s"  cx="147.00" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.551s"  cx="155.40" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.56s"  cx="163.80" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.568s"  cx="264.60" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.577s"  cx="273.00" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.586s"  cx="281.40" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.595s"  cx="289.80" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.603s"  cx="298.20" cy="109.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.612s"  cx="155.40" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.621s"  cx="163.80" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.63s"  cx="172.20" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.638s"  cx="180.60" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.647s"  cx="189.00" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.656s"  cx="239.40" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.664s"  cx="247.80" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.673s"  cx="256.20" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.682s"  cx="264.60" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.691s"  cx="273.00" cy="126.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.699s"  cx="180.60" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.708s"  cx="189.00" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.717s"  cx="197.40" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.726s"  cx="205.80" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.734s"  cx="214.20" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.743s"  cx="222.60" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.752s"  cx="231.00" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.761s"  cx="239.40" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.769s"  cx="247.80" cy="142.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.778s"  cx="197.40" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.787s"  cx="205.80" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.796s"  cx="214.20" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.804s"  cx="222.60" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.813s"  cx="231.00" cy="159.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.822s"  cx="180.60" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.831s"  cx="189.00" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.839s"  cx="197.40" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.848s"  cx="205.80" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.857s"  cx="214.20" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.866s"  cx="222.60" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.874s"  cx="231.00" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.883s"  cx="239.40" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.892s"  cx="247.80" cy="176.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.901s"  cx="155.40" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.909s"  cx="163.80" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.918s"  cx="172.20" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.927s"  cx="180.60" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.936s"  cx="189.00" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.944s"  cx="239.40" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.953s"  cx="247.80" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.962s"  cx="256.20" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.97s"  cx="264.60" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.979s"  cx="273.00" cy="193.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.988s"  cx="130.20" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:0.997s"  cx="138.60" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.005s"  cx="147.00" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.014s"  cx="155.40" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.023s"  cx="163.80" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.032s"  cx="264.60" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.04s"  cx="273.00" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.049s"  cx="281.40" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.058s"  cx="289.80" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.067s"  cx="298.20" cy="210.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.075s"  cx="113.40" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.084s"  cx="121.80" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.093s"  cx="130.20" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.102s"  cx="138.60" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.11s"  cx="147.00" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.119s"  cx="281.40" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.128s"  cx="289.80" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.137s"  cx="298.20" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.145s"  cx="306.60" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.154s"  cx="315.00" cy="226.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.163s"  cx="96.60" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.172s"  cx="105.00" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.18s"  cx="113.40" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.189s"  cx="121.80" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.198s"  cx="130.20" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.207s"  cx="298.20" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.215s"  cx="306.60" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.224s"  cx="315.00" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.233s"  cx="323.40" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.242s"  cx="331.80" cy="243.60" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.25s"  cx="71.40" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.259s"  cx="79.80" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.268s"  cx="88.20" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.277s"  cx="96.60" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.285s"  cx="105.00" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.294s"  cx="323.40" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.303s"  cx="331.80" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.311s"  cx="340.20" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.32s"  cx="348.60" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.329s"  cx="357.00" cy="260.40" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.338s"  cx="46.20" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.346s"  cx="54.60" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.355s"  cx="63.00" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.364s"  cx="71.40" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.373s"  cx="79.80" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.381s"  cx="348.60" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.39s"  cx="357.00" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.399s"  cx="365.40" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.408s"  cx="373.80" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.416s"  cx="382.20" cy="277.20" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.425s"  cx="29.40" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.434s"  cx="37.80" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.443s"  cx="46.20" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.451s"  cx="54.60" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.46s"  cx="63.00" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.469s"  cx="365.40" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.478s"  cx="373.80" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.486s"  cx="382.20" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.495s"  cx="390.60" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.504s"  cx="399.00" cy="294.00" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.513s"  cx="12.60" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.521s"  cx="21.00" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.53s"  cx="29.40" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.539s"  cx="37.80" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.548s"  cx="46.20" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.556s"  cx="382.20" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.565s"  cx="390.60" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.574s"  cx="399.00" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.583s"  cx="407.40" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
+    <ellipse class="z" style="animation-delay:1.591s"  cx="415.80" cy="310.80" rx="3.19" ry="5.54" stroke-width="1.26"/>
   </g>
 </svg>

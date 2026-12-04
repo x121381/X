@@ -553,16 +553,16 @@ def glyph_bbox(png_path: str, mode: str = "adaptive", bg_tol: int = 18):
 # --------------------------------------------------------------------------
 # 默认档用单排笔画 + 竖长椭圆：远看连成线，近看每个 0 都能分辨。
 # ring / ring_y 分别控制字形横向、纵向大小；spread 拉大横向间距。
-STYLE_LINE = dict(ring=1.00, ring_y=1.00, spread=1.0, spread_y=1.0, slash=0.60)
+STYLE_LINE = dict(ring=1.00, ring_y=1.00, spread=1.0, spread_y=1.0, slash=0.0)
 
 PRESETS = {
-    "std":   dict(rows=25, step=2, stroke=1),   # ≈1.10:1 —— 默认（单排笔画）
-    "mid":   dict(rows=19, step=2, stroke=5),   # 19 行粗笔画
+    "std":   dict(rows=19, step=2, stroke=5),   # ≈1.11:1 —— 默认（密集 00000）
+    "mid":   dict(rows=19, step=2.5, stroke=5), # ≈1.32:1
     "wide":  dict(rows=19, step=3, stroke=5),   # ≈1.58:1
     "xwide": dict(rows=19, step=3.5, stroke=5),  # ≈1.84:1
     "xxwide": dict(rows=19, step=4, stroke=5),  # ≈2.05:1
-    "small": dict(rows=13, step=2, stroke=1),   # 短版
-    "huge":  dict(rows=25, step=2, stroke=1),   # 大版
+    "small": dict(rows=13, step=2, stroke=4),   # 短版
+    "huge":  dict(rows=19, step=2, stroke=5),   # 大版 = 同默认
 }
 
 
@@ -635,15 +635,15 @@ def report(info: dict) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rows", type=int, default=25)
+    ap.add_argument("--rows", type=int, default=19)
     ap.add_argument("--step", type=float, default=2,
                     help="每行横向平移列数，越大越宽扁（默认 2）")
-    ap.add_argument("--stroke", type=int, default=1,
-                    help="笔画宽度（一行里连续 0 的个数），默认 1 = 单排")
-    ap.add_argument("--ring", type=float, default=None,
-                    help="字形横向比例，默认 0.78（配合 ring_y 得到竖长椭圆）")
-    ap.add_argument("--ring-y", type=float, default=None,
-                    help="字形纵向比例，默认 1.85（上下相接，远看连成线）")
+    ap.add_argument("--stroke", type=int, default=5,
+                    help="笔画宽度（一行里连续 0 的个数），默认 5")
+    ap.add_argument("--slash", type=float, default=0.0,
+                    help="斜杠长度（相对椭圆半高），默认 0 = 普通椭圆环 0")
+    ap.add_argument("--ring", type=float, default=None, help="字形横向比例")
+    ap.add_argument("--ring-y", type=float, default=None, help="字形纵向比例")
     ap.add_argument("--spread", type=float, default=None, help="横向格距倍数")
     ap.add_argument("--spread-y", type=float, default=None, help="纵向格距倍数")
     ap.add_argument("--tag", default="x-zeros")
@@ -656,7 +656,7 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true")
     args = ap.parse_args()
 
-    style = {}
+    style = {"slash": args.slash}
     if args.ring is not None:
         style["ring"] = args.ring
     if args.ring_y is not None:
