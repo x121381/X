@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="464" height="369" viewBox="-17.60 -24.10 463.60 368.40" role="img" aria-label="The letter X drawn with zeros">
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="372" viewBox="-17.60 -26.00 463.60 371.20" role="img" aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -6,194 +6,194 @@
     </linearGradient>
     <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d0d7de"/><stop offset="50%" stop-color="#adbac7"/><stop offset="100%" stop-color="#8b949e"/></linearGradient>
   </defs>
-  <rect x="-17.10" y="-23.60" width="462.60" height="367.40" rx="14" fill="url(#bg)" stroke="#30363d"/>
+  <rect x="-17.10" y="-25.50" width="462.60" height="370.20" rx="14" fill="url(#bg)" stroke="#30363d"/>
   <style>
     .z { opacity: 0; animation: pop .45s ease-out forwards; }
     @keyframes pop { from { opacity: 0 } to { opacity: 1 } }
   </style>
-  <g fill="url(#fg)" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.0" font-weight="700" text-anchor="middle">
-    <text class="z" style="animation-delay:0.0s" x="12.60" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.009s" x="21.00" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.017s" x="29.40" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.026s" x="37.80" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.035s" x="46.20" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.044s" x="382.20" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.052s" x="390.60" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.061s" x="399.00" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.07s" x="407.40" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.079s" x="415.80" y="13.10">0</text>
-    <text class="z" style="animation-delay:0.087s" x="29.40" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.096s" x="37.80" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.105s" x="46.20" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.114s" x="54.60" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.122s" x="63.00" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.131s" x="365.40" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.14s" x="373.80" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.149s" x="382.20" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.157s" x="390.60" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.166s" x="399.00" y="29.90">0</text>
-    <text class="z" style="animation-delay:0.175s" x="46.20" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.184s" x="54.60" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.192s" x="63.00" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.201s" x="71.40" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.21s" x="79.80" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.219s" x="348.60" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.227s" x="357.00" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.236s" x="365.40" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.245s" x="373.80" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.254s" x="382.20" y="46.70">0</text>
-    <text class="z" style="animation-delay:0.262s" x="71.40" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.271s" x="79.80" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.28s" x="88.20" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.289s" x="96.60" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.297s" x="105.00" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.306s" x="323.40" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.315s" x="331.80" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.323s" x="340.20" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.332s" x="348.60" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.341s" x="357.00" y="63.50">0</text>
-    <text class="z" style="animation-delay:0.35s" x="96.60" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.358s" x="105.00" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.367s" x="113.40" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.376s" x="121.80" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.385s" x="130.20" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.393s" x="298.20" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.402s" x="306.60" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.411s" x="315.00" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.42s" x="323.40" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.428s" x="331.80" y="80.30">0</text>
-    <text class="z" style="animation-delay:0.437s" x="113.40" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.446s" x="121.80" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.455s" x="130.20" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.463s" x="138.60" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.472s" x="147.00" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.481s" x="281.40" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.49s" x="289.80" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.498s" x="298.20" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.507s" x="306.60" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.516s" x="315.00" y="97.10">0</text>
-    <text class="z" style="animation-delay:0.525s" x="130.20" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.533s" x="138.60" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.542s" x="147.00" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.551s" x="155.40" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.56s" x="163.80" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.568s" x="264.60" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.577s" x="273.00" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.586s" x="281.40" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.595s" x="289.80" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.603s" x="298.20" y="113.90">0</text>
-    <text class="z" style="animation-delay:0.612s" x="155.40" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.621s" x="163.80" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.63s" x="172.20" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.638s" x="180.60" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.647s" x="189.00" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.656s" x="239.40" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.664s" x="247.80" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.673s" x="256.20" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.682s" x="264.60" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.691s" x="273.00" y="130.70">0</text>
-    <text class="z" style="animation-delay:0.699s" x="180.60" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.708s" x="189.00" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.717s" x="197.40" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.726s" x="205.80" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.734s" x="214.20" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.743s" x="222.60" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.752s" x="231.00" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.761s" x="239.40" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.769s" x="247.80" y="147.50">0</text>
-    <text class="z" style="animation-delay:0.778s" x="197.40" y="164.30">0</text>
-    <text class="z" style="animation-delay:0.787s" x="205.80" y="164.30">0</text>
-    <text class="z" style="animation-delay:0.796s" x="214.20" y="164.30">0</text>
-    <text class="z" style="animation-delay:0.804s" x="222.60" y="164.30">0</text>
-    <text class="z" style="animation-delay:0.813s" x="231.00" y="164.30">0</text>
-    <text class="z" style="animation-delay:0.822s" x="180.60" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.831s" x="189.00" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.839s" x="197.40" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.848s" x="205.80" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.857s" x="214.20" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.866s" x="222.60" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.874s" x="231.00" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.883s" x="239.40" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.892s" x="247.80" y="181.10">0</text>
-    <text class="z" style="animation-delay:0.901s" x="155.40" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.909s" x="163.80" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.918s" x="172.20" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.927s" x="180.60" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.936s" x="189.00" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.944s" x="239.40" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.953s" x="247.80" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.962s" x="256.20" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.97s" x="264.60" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.979s" x="273.00" y="197.90">0</text>
-    <text class="z" style="animation-delay:0.988s" x="130.20" y="214.70">0</text>
-    <text class="z" style="animation-delay:0.997s" x="138.60" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.005s" x="147.00" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.014s" x="155.40" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.023s" x="163.80" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.032s" x="264.60" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.04s" x="273.00" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.049s" x="281.40" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.058s" x="289.80" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.067s" x="298.20" y="214.70">0</text>
-    <text class="z" style="animation-delay:1.075s" x="113.40" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.084s" x="121.80" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.093s" x="130.20" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.102s" x="138.60" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.11s" x="147.00" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.119s" x="281.40" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.128s" x="289.80" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.137s" x="298.20" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.145s" x="306.60" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.154s" x="315.00" y="231.50">0</text>
-    <text class="z" style="animation-delay:1.163s" x="96.60" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.172s" x="105.00" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.18s" x="113.40" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.189s" x="121.80" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.198s" x="130.20" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.207s" x="298.20" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.215s" x="306.60" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.224s" x="315.00" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.233s" x="323.40" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.242s" x="331.80" y="248.30">0</text>
-    <text class="z" style="animation-delay:1.25s" x="71.40" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.259s" x="79.80" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.268s" x="88.20" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.277s" x="96.60" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.285s" x="105.00" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.294s" x="323.40" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.303s" x="331.80" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.311s" x="340.20" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.32s" x="348.60" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.329s" x="357.00" y="265.10">0</text>
-    <text class="z" style="animation-delay:1.338s" x="46.20" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.346s" x="54.60" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.355s" x="63.00" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.364s" x="71.40" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.373s" x="79.80" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.381s" x="348.60" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.39s" x="357.00" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.399s" x="365.40" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.408s" x="373.80" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.416s" x="382.20" y="281.90">0</text>
-    <text class="z" style="animation-delay:1.425s" x="29.40" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.434s" x="37.80" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.443s" x="46.20" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.451s" x="54.60" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.46s" x="63.00" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.469s" x="365.40" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.478s" x="373.80" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.486s" x="382.20" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.495s" x="390.60" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.504s" x="399.00" y="298.70">0</text>
-    <text class="z" style="animation-delay:1.513s" x="12.60" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.521s" x="21.00" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.53s" x="29.40" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.539s" x="37.80" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.548s" x="46.20" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.556s" x="382.20" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.565s" x="390.60" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.574s" x="399.00" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.583s" x="407.40" y="315.50">0</text>
-    <text class="z" style="animation-delay:1.591s" x="415.80" y="315.50">0</text>
+  <g class="z" fill="none" stroke="url(#fg)">
+    <ellipse class="z" style="animation-delay:0.0s" cx="12.60" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.009s" cx="21.00" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.017s" cx="29.40" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.026s" cx="37.80" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.035s" cx="46.20" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.044s" cx="382.20" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.052s" cx="390.60" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.061s" cx="399.00" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.07s" cx="407.40" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.079s" cx="415.80" cy="8.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.087s" cx="29.40" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.096s" cx="37.80" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.105s" cx="46.20" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.114s" cx="54.60" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.122s" cx="63.00" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.131s" cx="365.40" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.14s" cx="373.80" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.149s" cx="382.20" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.157s" cx="390.60" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.166s" cx="399.00" cy="25.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.175s" cx="46.20" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.184s" cx="54.60" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.192s" cx="63.00" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.201s" cx="71.40" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.21s" cx="79.80" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.219s" cx="348.60" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.227s" cx="357.00" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.236s" cx="365.40" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.245s" cx="373.80" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.254s" cx="382.20" cy="42.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.262s" cx="71.40" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.271s" cx="79.80" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.28s" cx="88.20" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.289s" cx="96.60" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.297s" cx="105.00" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.306s" cx="323.40" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.315s" cx="331.80" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.323s" cx="340.20" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.332s" cx="348.60" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.341s" cx="357.00" cy="58.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.35s" cx="96.60" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.358s" cx="105.00" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.367s" cx="113.40" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.376s" cx="121.80" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.385s" cx="130.20" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.393s" cx="298.20" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.402s" cx="306.60" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.411s" cx="315.00" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.42s" cx="323.40" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.428s" cx="331.80" cy="75.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.437s" cx="113.40" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.446s" cx="121.80" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.455s" cx="130.20" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.463s" cx="138.60" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.472s" cx="147.00" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.481s" cx="281.40" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.49s" cx="289.80" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.498s" cx="298.20" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.507s" cx="306.60" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.516s" cx="315.00" cy="92.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.525s" cx="130.20" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.533s" cx="138.60" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.542s" cx="147.00" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.551s" cx="155.40" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.56s" cx="163.80" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.568s" cx="264.60" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.577s" cx="273.00" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.586s" cx="281.40" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.595s" cx="289.80" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.603s" cx="298.20" cy="109.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.612s" cx="155.40" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.621s" cx="163.80" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.63s" cx="172.20" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.638s" cx="180.60" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.647s" cx="189.00" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.656s" cx="239.40" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.664s" cx="247.80" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.673s" cx="256.20" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.682s" cx="264.60" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.691s" cx="273.00" cy="126.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.699s" cx="180.60" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.708s" cx="189.00" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.717s" cx="197.40" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.726s" cx="205.80" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.734s" cx="214.20" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.743s" cx="222.60" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.752s" cx="231.00" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.761s" cx="239.40" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.769s" cx="247.80" cy="142.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.778s" cx="197.40" cy="159.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.787s" cx="205.80" cy="159.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.796s" cx="214.20" cy="159.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.804s" cx="222.60" cy="159.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.813s" cx="231.00" cy="159.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.822s" cx="180.60" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.831s" cx="189.00" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.839s" cx="197.40" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.848s" cx="205.80" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.857s" cx="214.20" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.866s" cx="222.60" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.874s" cx="231.00" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.883s" cx="239.40" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.892s" cx="247.80" cy="176.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.901s" cx="155.40" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.909s" cx="163.80" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.918s" cx="172.20" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.927s" cx="180.60" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.936s" cx="189.00" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.944s" cx="239.40" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.953s" cx="247.80" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.962s" cx="256.20" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.97s" cx="264.60" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.979s" cx="273.00" cy="193.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.988s" cx="130.20" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:0.997s" cx="138.60" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.005s" cx="147.00" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.014s" cx="155.40" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.023s" cx="163.80" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.032s" cx="264.60" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.04s" cx="273.00" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.049s" cx="281.40" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.058s" cx="289.80" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.067s" cx="298.20" cy="210.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.075s" cx="113.40" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.084s" cx="121.80" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.093s" cx="130.20" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.102s" cx="138.60" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.11s" cx="147.00" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.119s" cx="281.40" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.128s" cx="289.80" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.137s" cx="298.20" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.145s" cx="306.60" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.154s" cx="315.00" cy="226.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.163s" cx="96.60" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.172s" cx="105.00" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.18s" cx="113.40" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.189s" cx="121.80" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.198s" cx="130.20" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.207s" cx="298.20" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.215s" cx="306.60" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.224s" cx="315.00" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.233s" cx="323.40" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.242s" cx="331.80" cy="243.60" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.25s" cx="71.40" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.259s" cx="79.80" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.268s" cx="88.20" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.277s" cx="96.60" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.285s" cx="105.00" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.294s" cx="323.40" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.303s" cx="331.80" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.311s" cx="340.20" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.32s" cx="348.60" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.329s" cx="357.00" cy="260.40" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.338s" cx="46.20" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.346s" cx="54.60" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.355s" cx="63.00" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.364s" cx="71.40" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.373s" cx="79.80" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.381s" cx="348.60" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.39s" cx="357.00" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.399s" cx="365.40" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.408s" cx="373.80" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.416s" cx="382.20" cy="277.20" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.425s" cx="29.40" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.434s" cx="37.80" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.443s" cx="46.20" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.451s" cx="54.60" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.46s" cx="63.00" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.469s" cx="365.40" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.478s" cx="373.80" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.486s" cx="382.20" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.495s" cx="390.60" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.504s" cx="399.00" cy="294.00" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.513s" cx="12.60" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.521s" cx="21.00" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.53s" cx="29.40" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.539s" cx="37.80" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.548s" cx="46.20" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.556s" cx="382.20" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.565s" cx="390.60" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.574s" cx="399.00" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.583s" cx="407.40" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
+    <ellipse class="z" style="animation-delay:1.591s" cx="415.80" cy="310.80" rx="2.86" ry="5.38" stroke-width="1.68"/>
   </g>
 </svg>

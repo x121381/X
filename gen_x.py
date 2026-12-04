@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 用字符 0 拼出字母 X。
@@ -116,14 +116,26 @@ def visual_ratio(grid: list[str]) -> float:
 
 
 # --------------------------------------------------------------------------
-# 2. 网格 -> <text> 节点
+# 2. 网格 -> SVG 节点
 # --------------------------------------------------------------------------
-def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
-               total: int = 0):
+def cell_centers(grid: list[str], font_size: float):
+    """每个 0 的中心坐标 + 单元格宽高。"""
     cw = font_size * CW_RATIO
     lh = font_size * LH_RATIO
-    parts: list[str] = []
     pts: list[tuple[float, float]] = []
+    for i, line in enumerate(grid):
+        y = i * lh + lh / 2
+        for j, ch in enumerate(line):
+            if ch == "0":
+                pts.append((j * cw + cw / 2, y))
+    return pts, cw, lh
+
+
+def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
+               total: int = 0):
+    """<text>0</text> 版本：依赖字体，GitHub 的 camo 代理会字体回退导致重叠。"""
+    pts, cw, lh = cell_centers(grid, font_size)
+    parts: list[str] = []
     idx = 0
     for i, line in enumerate(grid):
         y = i * lh + lh * 0.78
@@ -131,7 +143,6 @@ def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
             if ch != "0":
                 continue
             x = j * cw + cw / 2
-            pts.append((x, y))
             if animated:
                 delay = round((idx / total) * 1.6, 3) if total else 0
                 parts.append(f'    <text class="z" style="animation-delay:{delay}s" '
@@ -142,13 +153,44 @@ def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     return "\n".join(parts), pts
 
 
-def extent(pts, font_size: float, margin: float):
-    """由文字节点实际范围算 viewBox，四周留白一致、不裁切。"""
+def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
+                 total: int = 0):
+    """椭圆环版本：每个 0 画成 stroke 椭圆，不依赖字体，任何渲染器结果一致。
+
+    GitHub 会把 README 里的 SVG 经 camo 代理渲染，字体回退后 advance 不是 0.6em，
+    逐字定位的 <text> 会互相重叠糊成一团。用几何图形就没有这个问题。
+    """
+    pts, cw, lh = cell_centers(grid, font_size)
+    rx = cw * 0.34
+    ry = lh * 0.32
+    sw = font_size * 0.12
+    parts: list[str] = []
+    idx = 0
+    for x, y in pts:
+        attrs = (f'cx="{x:.2f}" cy="{y:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" '
+                 f'stroke-width="{sw:.2f}"')
+        if animated:
+            delay = round((idx / total) * 1.6, 3) if total else 0
+            parts.append(f'    <ellipse class="z" style="animation-delay:{delay}s" '
+                         f'{attrs}/>')
+        else:
+            parts.append(f'    <ellipse {attrs}/>')
+        idx += 1
+    return "\n".join(parts), pts
+
+
+def extent(pts, font_size: float, margin: float, vector: bool = True):
+    """由节点实际范围算 viewBox，四周留白一致、不裁切。"""
     cw = font_size * CW_RATIO
+    lh = font_size * LH_RATIO
     left = min(x for x, _ in pts) - cw / 2
     right = max(x for x, _ in pts) + cw / 2
-    top = min(y for _, y in pts) - font_size * 0.80
-    bottom = max(y for _, y in pts) + font_size * 0.20
+    if vector:
+        top = min(y for _, y in pts) - lh / 2
+        bottom = max(y for _, y in pts) + lh / 2
+    else:
+        top = min(y for _, y in pts) - font_size * 0.80
+        bottom = max(y for _, y in pts) + font_size * 0.20
     return (left - margin, top - margin,
             (right - left) + margin * 2, (bottom - top) + margin * 2)
 
@@ -157,33 +199,48 @@ def extent(pts, font_size: float, margin: float):
 # 3. 三种 SVG
 # --------------------------------------------------------------------------
 def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
-                 margin: float = 18.0, palette: str = DEFAULT_PALETTE) -> str:
+                 margin: float = 18.0, palette: str = DEFAULT_PALETTE,
+                 vector: bool = True) -> str:
     p = PALETTES[palette]
-    nodes, pts = text_nodes(grid, font_size=font_size)
-    x, y, w, h = extent(pts, font_size, margin)
+    if vector:
+        nodes, pts = vector_nodes(grid, font_size=font_size)
+        group = f'  <g class="z">\n{nodes}\n  </g>'
+        # 矢量版只有描边，fill 必须保持 none，否则椭圆会被填成实心
+        light_rule = f'.z {{ fill: none; stroke: {p["light"]}; }}'
+        dark_rule = f'.z {{ fill: none; stroke: {p["dark"]}; }}'
+    else:
+        nodes, pts = text_nodes(grid, font_size=font_size)
+        group = (f'  <g class="z" font-family="{FONT_STACK}" '
+                 f'font-size="{font_size}" font-weight="700" '
+                 f'text-anchor="middle">\n{nodes}\n  </g>')
+        light_rule = f'.z {{ fill: {p["light"]}; }}'
+        dark_rule = f'.z {{ fill: {p["dark"]}; }}'
+    x, y, w, h = extent(pts, font_size, margin, vector)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
 height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
 aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
   <style>
-    .z {{ fill: {p['light']}; }}
-    @media (prefers-color-scheme: dark) {{ .z {{ fill: {p['dark']}; }} }}
+    {light_rule}
+    @media (prefers-color-scheme: dark) {{ {dark_rule} }}
   </style>
-  <g class="z" font-family="{FONT_STACK}" font-size="{font_size}" \
-font-weight="700" text-anchor="middle">
-{nodes}
-  </g>
+{group}
 </svg>
 """
 
 
 def svg_card(grid: list[str], *, animated: bool = False, font_size: float = 14.0,
              margin: float = 26.0, palette: str = DEFAULT_PALETTE,
-             glow: bool = False) -> str:
+             glow: bool = False, vector: bool = True) -> str:
     p = PALETTES[palette]
     total = sum(line.count("0") for line in grid)
-    nodes, pts = text_nodes(grid, font_size=font_size, animated=animated, total=total)
-    x, y, w, h = extent(pts, font_size, margin)
+    if vector:
+        nodes, pts = vector_nodes(grid, font_size=font_size, animated=animated,
+                                  total=total)
+    else:
+        nodes, pts = text_nodes(grid, font_size=font_size, animated=animated,
+                                total=total)
+    x, y, w, h = extent(pts, font_size, margin, vector)
     style = ""
     if animated:
         style = (
@@ -199,12 +256,19 @@ def svg_card(grid: list[str], *, animated: bool = False, font_size: float = 14.0
     glow_filter = ""
     glow_attr = ""
     if glow:
-        glow_filter = f"""    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        glow_filter = """    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="2.2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
 """
         glow_attr = ' filter="url(#glow)"'
+    if vector:
+        group = (f'  <g class="z" fill="none" stroke="url(#fg)"{glow_attr}>\n'
+                 f'{nodes}\n  </g>')
+    else:
+        group = (f'  <g class="z" fill="url(#fg)"{glow_attr} '
+                 f'font-family="{FONT_STACK}" font-size="{font_size}" '
+                 f'font-weight="700" text-anchor="middle">\n{nodes}\n  </g>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
 height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
 aria-label="The letter X drawn with zeros">
@@ -218,10 +282,7 @@ aria-label="The letter X drawn with zeros">
 {glow_filter}  </defs>
   <rect x="{x + 0.5:.2f}" y="{y + 0.5:.2f}" width="{w - 1:.2f}" height="{h - 1:.2f}" \
 rx="14" fill="url(#bg)" stroke="{p['border']}"/>
-{style}  <g fill="url(#fg)"{glow_attr} font-family="{FONT_STACK}" \
-font-size="{font_size}" font-weight="700" text-anchor="middle">
-{nodes}
-  </g>
+{style}{group}
 </svg>
 """
 
