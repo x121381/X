@@ -81,13 +81,15 @@ DEFAULT_PALETTE = "gray"
 # --------------------------------------------------------------------------
 # 1. 网格：整数步长，笔画恒定
 # --------------------------------------------------------------------------
-def make_x(rows: int = 19, step: float = 2.5, stroke: int = 5) -> list[str]:
+def make_x(rows: int = 25, step: float = 2, stroke: int = 1,
+           binary: bool = True) -> list[str]:
     """返回 rows 行字符串。
 
     step    每下行横向平移的列数 —— 决定 X 的宽窄。可传半整数（2.5 / 3.5），
             步长取整后笔画宽度依然恒定，只是相邻行的横向差在 2、3 之间交替，
             视觉上仍是等距斜线。
-    stroke  笔画宽度（0 的个数）—— 决定粗细
+    stroke  笔画宽度（每行连续字符的个数）—— 决定粗细
+    binary  笔画里用 0 / 1 交替填充，做出二进制的观感
 
     宽高比 ≈ step / 2：step 2 → 1.1:1，2.5 → 1.35:1，3 → 1.6:1，4 → 2.1:1
     """
@@ -109,7 +111,8 @@ def make_x(rows: int = 19, step: float = 2.5, stroke: int = 5) -> list[str]:
             lo = int(round(center - half))
             for k in range(lo, lo + stroke):
                 if 0 <= k < cols:
-                    buf[k] = "0"
+                    # 二进制：按 (行 + 列) 奇偶交替，斜线两侧也错开
+                    buf[k] = "1" if (binary and (r + k) % 2) else "0"
         out.append("".join(buf).rstrip())
     return out
 
@@ -138,29 +141,29 @@ def cell_centers(grid: list[str], font_size: float, spread: float = 1.0,
     for i, line in enumerate(grid):
         y = i * lh + lh / 2
         for j, ch in enumerate(line):
-            if ch == "0":
+            if ch in "01":
                 pts.append((j * cw + cw / 2, y))
     return pts, cw, lh
 
 
 def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
                total: int = 0):
-    """<text>0</text> 版本：依赖字体，GitHub 的 camo 代理会字体回退导致重叠。"""
+    """<text> 版本：依赖字体，GitHub 的 camo 代理会字体回退导致重叠。"""
     pts, cw, lh = cell_centers(grid, font_size)
     parts: list[str] = []
     idx = 0
     for i, line in enumerate(grid):
         y = i * lh + lh * 0.78
         for j, ch in enumerate(line):
-            if ch != "0":
+            if ch not in "01":
                 continue
             x = j * cw + cw / 2
             if animated:
                 delay = round((idx / total) * 1.6, 3) if total else 0
                 parts.append(f'    <text class="z" style="animation-delay:{delay}s" '
-                             f'x="{x:.2f}" y="{y:.2f}">0</text>')
+                             f'x="{x:.2f}" y="{y:.2f}">{ch}</text>')
             else:
-                parts.append(f'    <text x="{x:.2f}" y="{y:.2f}">0</text>')
+                parts.append(f'    <text x="{x:.2f}" y="{y:.2f}">{ch}</text>')
             idx += 1
     return "\n".join(parts), pts
 
@@ -169,8 +172,8 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
                  total: int = 0, color: str | None = None,
                  spread: float = 1.0, ring: float = 1.0,
                  spread_y: float | None = None, ring_y: float | None = None,
-                 slash: float = 0.0):
-    """斜杠零版本：每个 0 画成椭圆环 + 一条穿心的斜线。
+                 slash: float = 0.0, led: bool = False):
+    """斜杠零 / LED 点阵两种字形。
 
     GitHub 会把 README 里的 SVG 经 camo 代理渲染，字体回退后 advance 不是 0.6em，
     逐字定位的 <text> 会互相重叠糊成一团。用几何图形就没有这个问题。
@@ -178,6 +181,7 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     spread / spread_y：横向 / 纵向格距倍数。
     ring / ring_y    ：字形相对基础格距的比例，控制 0 的大小。
     slash            ：斜杠长度（相对椭圆半高），0 = 不画斜杠。
+    led              ：LED 点阵风格 —— 0 画成一圈发光圆点，1 画成 LED 竖条。
 
     color 不为 None 时把颜色写进每个图形的 presentation attribute，
     完全不依赖 <style>（camo / 各种 Markdown 渲染器可能剥离样式表）。
@@ -190,16 +194,108 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     rx = base_cw * 0.38 * ring
     ry = base_lh * 0.33 * ring_y
     sw = font_size * 0.09 * min(ring, ring_y)
+    p_color = color
     style_attrs = f'fill="none" stroke="{color}"' if color else ""
     parts: list[str] = []
     idx = 0
-    for x, y in pts:
+    # 按格点顺序取出对应字符（cell_centers 只回坐标，字符要按同样顺序重建）
+    chars: list[str] = []
+    for line in grid:
+        for ch in line:
+            if ch in "01":
+                chars.append(ch)
+
+    def led_zero(cx, cy, rw, rh, dot, col, glow):
+        """LED 点阵零：一圈圆点，点外再套一层半透明光晕。"""
+        out = []
+        n = max(14, int(rw / dot * 2.2))
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            px = cx + rw * math.cos(a)
+            py = cy + rh * math.sin(a)
+            if glow:
+                out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" '
+                           f'r="{dot * 2.0:.2f}" fill="{col}" '
+                           f'fill-opacity="0.15"/>')
+            out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" '
+                       f'r="{dot:.2f}" fill="{col}"/>')
+        return "".join(out)
+
+    def led_one(cx, cy, rw, rh, dot, col, glow):
+        """LED 点阵一：竖列圆点 + 顶部斜点 + 底部两个角点。"""
+        out = []
+        n = max(6, int(rh / dot * 1.4))
+        stem_x = cx - rw * 0.30
+        for i in range(1, n):
+            py = cy - rh + rh * 2 * i / n
+            if glow:
+                out.append(f'<circle cx="{stem_x:.2f}" cy="{py:.2f}" '
+                           f'r="{dot * 2.0:.2f}" fill="{col}" '
+                           f'fill-opacity="0.15"/>')
+            out.append(f'<circle cx="{stem_x:.2f}" cy="{py:.2f}" '
+                       f'r="{dot:.2f}" fill="{col}"/>')
+        # 顶部斜起笔
+        ang = math.pi * 0.75
+        px = stem_x + rw * 0.42 * math.cos(ang)
+        py = cy - rh * 0.78 + rh * 0.30 * math.sin(ang)
+        out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{dot:.2f}" fill="{col}"/>')
+        # 底部左右角点
+        for sx in (-1, 1):
+            px = cx + rw * 0.62 * sx
+            py = cy + rh
+            if glow:
+                out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" '
+                           f'r="{dot * 2.0:.2f}" fill="{col}" '
+                           f'fill-opacity="0.15"/>')
+            out.append(f'<circle cx="{px:.2f}" cy="{py:.2f}" '
+                       f'r="{dot:.2f}" fill="{col}"/>')
+        return "".join(out)
+
+    for (x, y), ch in zip(pts, chars):
         anim = ""
         if animated:
             delay = round((idx / total) * 1.6, 3) if total else 0
             anim = f'class="z" style="animation-delay:{delay}s" '
-        if slash > 0:
-            # 斜杠从左上到右下，长度按椭圆半高的 slash 倍
+        if led:
+            # LED 点阵：字形外接盒按 0.38/0.33 的基础比例算
+            rw = rx
+            rh = ry
+            dot = max(1.4, font_size * 0.10 * min(ring, ring_y))
+            if ch == "1":
+                body = led_one(x, y, rw, rh, dot, color or p_color, True)
+            else:
+                body = led_zero(x, y, rw, rh, dot, color or p_color, True)
+            parts.append(f'    <g {anim}>{body}</g>')
+            idx += 1
+            continue
+        elif ch == "1":
+            # 1：实心轮廓 —— 竖干 + 左上斜起笔 + 底横线合为一个 path，
+            # 用 fill 而不是 stroke，小尺寸下不会缩成点
+            top = y - ry
+            bot = y + ry
+            t = sw * 2.6          # 笔画厚度
+            stem_x = x - rx * 0.02
+            half_w = rx * 0.90    # 底横线半宽
+            # path：从底横线左端 → 右端 → 上到竖干右侧 → 沿竖干上行 →
+            #        斜起笔折点 → 竖干左侧 → 闭合
+            d = (
+                f'M {x - half_w:.2f} {bot:.2f} '
+                f'L {x + half_w:.2f} {bot:.2f} '
+                f'L {x + half_w:.2f} {bot - t:.2f} '
+                f'L {stem_x + t:.2f} {bot - t:.2f} '
+                f'L {stem_x + t:.2f} {top + t * 2.4:.2f} '
+                f'L {x - rx * 0.85:.2f} {top + ry * 0.46:.2f} '
+                f'L {x - rx * 0.85:.2f} {top + ry * 0.46 + t * 1.5:.2f} '
+                f'L {stem_x - t:.2f} {top:.2f} '
+                f'L {stem_x - t:.2f} {bot:.2f} '
+                f'L {x - half_w:.2f} {bot:.2f} Z'
+            )
+            fill_attrs = f'fill="{color}"' if color else ""
+            parts.append(
+                f'    <path {anim}{fill_attrs} d="{d}"/>'
+            )
+        elif slash > 0:
+            # 斜杠零：椭圆环 + 穿心斜线
             dy = ry * slash
             dx = dy * 0.55
             parts.append(
@@ -310,7 +406,8 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  bg_opacity: float = 0.20, bg_blur: float = 1.0,
                  bg_rows: int = 26, spread: float = 1.0,
                  ring: float = 1.0, spread_y: float | None = None,
-                 ring_y: float | None = None, slash: float = 0.0) -> str:
+                 ring_y: float | None = None, slash: float = 0.0,
+                 led: bool = False) -> str:
     """透明背景 SVG。
 
     inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
@@ -328,13 +425,15 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
         c = color or p.get("mid", p["light"])
         nodes, pts = vector_nodes(grid, font_size=font_size, color=c,
                                   spread=spread, ring=ring,
-                                  spread_y=spread_y, ring_y=ring_y, slash=slash)
+                                  spread_y=spread_y, ring_y=ring_y,
+                                  slash=slash, led=led)
         group = f'  <g>\n{nodes}\n  </g>'
         style_block = ""
     elif vector:
         nodes, pts = vector_nodes(grid, font_size=font_size,
                                   spread=spread, ring=ring,
-                                  spread_y=spread_y, ring_y=ring_y, slash=slash)
+                                  spread_y=spread_y, ring_y=ring_y,
+                                  slash=slash, led=led)
         group = f'  <g class="z">\n{nodes}\n  </g>'
         style_block = (
             "  <style>\n"
@@ -555,6 +654,9 @@ def glyph_bbox(png_path: str, mode: str = "adaptive", bg_tol: int = 18):
 # ring / ring_y 分别控制字形横向、纵向大小；spread 拉大横向间距。
 STYLE_LINE = dict(ring=1.00, ring_y=1.00, spread=1.0, spread_y=1.0, slash=0.60)
 
+# LED 数字屏配色（深底青色发光），参考老式 LED 显示屏
+LED_COLORS = {"color": "#22d3ee", "bg": "#08131f"}
+
 PRESETS = {
     "std":   dict(rows=25, step=2, stroke=1),   # ≈1.10:1 —— 默认（单排笔画）
     "mid":   dict(rows=19, step=2, stroke=5),   # 19 行粗笔画
@@ -571,8 +673,8 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
          background: bool = False, style: dict | None = None) -> dict:
     """产出一档的全部文件。
 
-    style 里放 ring / ring_y / spread / spread_y，默认用 STYLE_LINE
-    （单排笔画 + 竖长椭圆，远看连成线、近看是 0）。
+    style 里放 ring / ring_y / spread / spread_y / slash / led。
+    默认 STYLE_LINE：单排笔画 + 斜杠零。
     """
     os.makedirs(outdir, exist_ok=True)
     st = dict(STYLE_LINE)
@@ -593,6 +695,8 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
     # 由 README 里的 <picture> + prefers-color-scheme 切换
     dump(f"{tag}-light.svg", adaptive(color=PALETTES[palette]["light"]))
     dump(f"{tag}-dark.svg", adaptive(color=PALETTES[palette]["dark"]))
+    # LED 数字屏风格（深底青色发光圆点）
+    dump(f"{tag}-led.svg", adaptive(color=LED_COLORS["color"], led=True))
     # 带代码背景的版本（背景层不依赖 <style>，GitHub 上同样有效）
     dump(f"{tag}-light-bg.svg",
          adaptive(color=PALETTES[palette]["light"], background=True))
