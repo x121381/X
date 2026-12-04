@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # (键, 标题, 行数, 列数, 宽高比, svg 路径)
 # 页面用 -light.svg：颜色内联，不依赖 <style>，任何渲染器结果一致
 VARIANTS = [
-    ("std",    "默认 · 单排", 25, 50, "1.00", "x-zeros-light.svg"),
+    ("std",    "默认 · 斜杠零", 25, 50, "1.00", "x-zeros-light.svg"),
     ("huge",   "大版",        25, 50, "1.00", "variants/huge/huge-light.svg"),
     ("small",  "短版",        13, 26, "1.00", "variants/small/small-light.svg"),
     ("mid",    "19 行",       19, 42, "1.11", "variants/mid/mid-light.svg"),
@@ -264,7 +264,7 @@ def main() -> int:
 
   <header>
     <h1>X · made of zeros</h1>
-    <p class="sub">25 行 <code>0</code>，单排笔画 · 视觉比例 <code id="ratioLabel">1.00 : 1</code> · 远看是线，近看是 0</p>
+    <p class="sub">25 行斜杠零 <code>0</code> · 视觉比例 <code id="ratioLabel">1.00 : 1</code> · 每个 0 环内一条斜线</p>
   </header>
 
   <div class="stage">

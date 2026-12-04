@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 用字符 0 拼出字母 X。
@@ -168,18 +168,18 @@ def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
 def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
                  total: int = 0, color: str | None = None,
                  spread: float = 1.0, ring: float = 1.0,
-                 spread_y: float | None = None, ring_y: float | None = None):
-    """椭圆环版本：每个 0 画成 stroke 椭圆，不依赖字体，任何渲染器结果一致。
+                 spread_y: float | None = None, ring_y: float | None = None,
+                 slash: float = 0.0):
+    """斜杠零版本：每个 0 画成椭圆环 + 一条穿心的斜线。
 
     GitHub 会把 README 里的 SVG 经 camo 代理渲染，字体回退后 advance 不是 0.6em，
     逐字定位的 <text> 会互相重叠糊成一团。用几何图形就没有这个问题。
 
-    spread / spread_y：横向 / 纵向格距倍数。横向拉大、纵向压小，就能做到
-                       「远看是线、近看是 0」—— 横排分开所以近看分明，
-                       纵列相接所以远看连成线。
-    ring / ring_y    ：字形相对基础格距的比例，控制 0 的大小与笔画粗细。
+    spread / spread_y：横向 / 纵向格距倍数。
+    ring / ring_y    ：字形相对基础格距的比例，控制 0 的大小。
+    slash            ：斜杠长度（相对椭圆半高），0 = 不画斜杠。
 
-    color 不为 None 时把描边色写进每个 <ellipse> 的 presentation attribute，
+    color 不为 None 时把颜色写进每个图形的 presentation attribute，
     完全不依赖 <style>（camo / 各种 Markdown 渲染器可能剥离样式表）。
     """
     pts, cw, lh = cell_centers(grid, font_size, spread, spread_y)
@@ -187,22 +187,34 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
         ring_y = ring
     base_cw = font_size * CW_RATIO
     base_lh = font_size * LH_RATIO
-    rx = base_cw * 0.36 * ring
-    ry = base_lh * 0.34 * ring_y
-    sw = font_size * 0.15 * min(ring, ring_y)
+    rx = base_cw * 0.38 * ring
+    ry = base_lh * 0.33 * ring_y
+    sw = font_size * 0.09 * min(ring, ring_y)
+    style_attrs = f'fill="none" stroke="{color}"' if color else ""
     parts: list[str] = []
     idx = 0
     for x, y in pts:
-        attrs = (f'cx="{x:.2f}" cy="{y:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" '
-                 f'stroke-width="{sw:.2f}"')
-        if color:
-            attrs = f'fill="none" stroke="{color}" {attrs}'
+        anim = ""
         if animated:
             delay = round((idx / total) * 1.6, 3) if total else 0
-            parts.append(f'    <ellipse class="z" style="animation-delay:{delay}s" '
-                         f'{attrs}/>')
+            anim = f'class="z" style="animation-delay:{delay}s" '
+        if slash > 0:
+            # 斜杠从左上到右下，长度按椭圆半高的 slash 倍
+            dy = ry * slash
+            dx = dy * 0.55
+            parts.append(
+                f'    <g {anim}>'
+                f'<ellipse {style_attrs} cx="{x:.2f}" cy="{y:.2f}" '
+                f'rx="{rx:.2f}" ry="{ry:.2f}" stroke-width="{sw:.2f}"/>'
+                f'<line {style_attrs} x1="{x - dx:.2f}" y1="{y - dy:.2f}" '
+                f'x2="{x + dx:.2f}" y2="{y + dy:.2f}" '
+                f'stroke-width="{sw:.2f}"/></g>'
+            )
         else:
-            parts.append(f'    <ellipse {attrs}/>')
+            parts.append(
+                f'    <ellipse {anim}{style_attrs} cx="{x:.2f}" cy="{y:.2f}" '
+                f'rx="{rx:.2f}" ry="{ry:.2f}" stroke-width="{sw:.2f}"/>'
+            )
         idx += 1
     return "\n".join(parts), pts
 
@@ -298,7 +310,7 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  bg_opacity: float = 0.20, bg_blur: float = 1.0,
                  bg_rows: int = 26, spread: float = 1.0,
                  ring: float = 1.0, spread_y: float | None = None,
-                 ring_y: float | None = None) -> str:
+                 ring_y: float | None = None, slash: float = 0.0) -> str:
     """透明背景 SVG。
 
     inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
@@ -316,13 +328,13 @@ def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
         c = color or p.get("mid", p["light"])
         nodes, pts = vector_nodes(grid, font_size=font_size, color=c,
                                   spread=spread, ring=ring,
-                                  spread_y=spread_y, ring_y=ring_y)
+                                  spread_y=spread_y, ring_y=ring_y, slash=slash)
         group = f'  <g>\n{nodes}\n  </g>'
         style_block = ""
     elif vector:
         nodes, pts = vector_nodes(grid, font_size=font_size,
                                   spread=spread, ring=ring,
-                                  spread_y=spread_y, ring_y=ring_y)
+                                  spread_y=spread_y, ring_y=ring_y, slash=slash)
         group = f'  <g class="z">\n{nodes}\n  </g>'
         style_block = (
             "  <style>\n"
@@ -362,13 +374,14 @@ def svg_card(grid: list[str], *, animated: bool = False, font_size: float = 14.0
              margin: float = 26.0, palette: str = DEFAULT_PALETTE,
              glow: bool = False, vector: bool = True,
              spread: float = 1.0, ring: float = 1.0,
-             spread_y: float | None = None, ring_y: float | None = None) -> str:
+             spread_y: float | None = None, ring_y: float | None = None,
+             slash: float = 0.0) -> str:
     p = PALETTES[palette]
     total = sum(line.count("0") for line in grid)
     if vector:
         nodes, pts = vector_nodes(grid, font_size=font_size, animated=animated,
                                   total=total, spread=spread, ring=ring,
-                                  spread_y=spread_y, ring_y=ring_y)
+                                  spread_y=spread_y, ring_y=ring_y, slash=slash)
     else:
         nodes, pts = text_nodes(grid, font_size=font_size, animated=animated,
                                 total=total)
@@ -540,7 +553,7 @@ def glyph_bbox(png_path: str, mode: str = "adaptive", bg_tol: int = 18):
 # --------------------------------------------------------------------------
 # 默认档用单排笔画 + 竖长椭圆：远看连成线，近看每个 0 都能分辨。
 # ring / ring_y 分别控制字形横向、纵向大小；spread 拉大横向间距。
-STYLE_LINE = dict(ring=0.68, ring_y=3.30, spread=1.0, spread_y=1.0)
+STYLE_LINE = dict(ring=1.00, ring_y=1.00, spread=1.0, spread_y=1.0, slash=0.60)
 
 PRESETS = {
     "std":   dict(rows=25, step=2, stroke=1),   # ≈1.10:1 —— 默认（单排笔画）
