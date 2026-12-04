@@ -49,6 +49,7 @@ PALETTES = {
     "gray": {
         "light": "#57606a",
         "dark": "#b1bac4",
+        "mid": "#7d8590",
         "card_stops": ("#d0d7de", "#adbac7", "#8b949e"),
         "glow": "#adbac7",
         "card_bg": ("#0d1117", "#161b22"),
@@ -57,6 +58,7 @@ PALETTES = {
     "green": {
         "light": "#1f883d",
         "dark": "#39d353",
+        "mid": "#2da44e",
         "card_stops": ("#7ee787", "#39d353", "#26a641"),
         "glow": "#39d353",
         "card_bg": ("#0d1117", "#161b22"),
@@ -65,6 +67,7 @@ PALETTES = {
     "mono": {
         "light": "#1f2328",
         "dark": "#e6edf3",
+        "mid": "#6e7781",
         "card_stops": ("#ffffff", "#e6edf3", "#b1bac4"),
         "glow": "#e6edf3",
         "card_bg": ("#0d1117", "#161b22"),
@@ -154,11 +157,14 @@ def text_nodes(grid: list[str], *, font_size: float, animated: bool = False,
 
 
 def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
-                 total: int = 0):
+                 total: int = 0, color: str | None = None):
     """椭圆环版本：每个 0 画成 stroke 椭圆，不依赖字体，任何渲染器结果一致。
 
     GitHub 会把 README 里的 SVG 经 camo 代理渲染，字体回退后 advance 不是 0.6em，
     逐字定位的 <text> 会互相重叠糊成一团。用几何图形就没有这个问题。
+
+    color 不为 None 时把描边色写进每个 <ellipse> 的 presentation attribute，
+    完全不依赖 <style>（camo / 各种 Markdown 渲染器可能剥离样式表）。
     """
     pts, cw, lh = cell_centers(grid, font_size)
     rx = cw * 0.34
@@ -169,6 +175,8 @@ def vector_nodes(grid: list[str], *, font_size: float, animated: bool = False,
     for x, y in pts:
         attrs = (f'cx="{x:.2f}" cy="{y:.2f}" rx="{rx:.2f}" ry="{ry:.2f}" '
                  f'stroke-width="{sw:.2f}"')
+        if color:
+            attrs = f'fill="none" stroke="{color}" {attrs}'
         if animated:
             delay = round((idx / total) * 1.6, 3) if total else 0
             parts.append(f'    <ellipse class="z" style="animation-delay:{delay}s" '
@@ -200,31 +208,50 @@ def extent(pts, font_size: float, margin: float, vector: bool = True):
 # --------------------------------------------------------------------------
 def svg_adaptive(grid: list[str], *, font_size: float = 14.0,
                  margin: float = 18.0, palette: str = DEFAULT_PALETTE,
-                 vector: bool = True) -> str:
+                 vector: bool = True, inline: bool = False) -> str:
+    """透明背景 SVG。
+
+    inline=False：用 <style> + prefers-color-scheme，深浅主题自动换色。
+                  适合本地 / GitHub Pages / 自己的站点。
+    inline=True ：把颜色写进每个图形的 presentation attribute，不依赖 <style>。
+                  GitHub 渲染 README 里的 SVG 时会剥掉样式表，只有这个版本
+                  在 GitHub 上能正确显示；代价是不能跟随主题切换，用一个
+                  深浅底都看得清的中间灰。
+    """
     p = PALETTES[palette]
-    if vector:
+    if inline:
+        color = p.get("mid", p["light"])
+        nodes, pts = vector_nodes(grid, font_size=font_size, color=color)
+        group = f'  <g>\n{nodes}\n  </g>'
+        style_block = ""
+    elif vector:
         nodes, pts = vector_nodes(grid, font_size=font_size)
         group = f'  <g class="z">\n{nodes}\n  </g>'
-        # 矢量版只有描边，fill 必须保持 none，否则椭圆会被填成实心
-        light_rule = f'.z {{ fill: none; stroke: {p["light"]}; }}'
-        dark_rule = f'.z {{ fill: none; stroke: {p["dark"]}; }}'
+        style_block = (
+            "  <style>\n"
+            f'    .z {{ fill: none; stroke: {p["light"]}; }}\n'
+            f'    @media (prefers-color-scheme: dark) '
+            f'{{ .z {{ fill: none; stroke: {p["dark"]}; }} }}\n'
+            "  </style>\n"
+        )
     else:
         nodes, pts = text_nodes(grid, font_size=font_size)
         group = (f'  <g class="z" font-family="{FONT_STACK}" '
                  f'font-size="{font_size}" font-weight="700" '
                  f'text-anchor="middle">\n{nodes}\n  </g>')
-        light_rule = f'.z {{ fill: {p["light"]}; }}'
-        dark_rule = f'.z {{ fill: {p["dark"]}; }}'
+        style_block = (
+            "  <style>\n"
+            f'    .z {{ fill: {p["light"]}; }}\n'
+            f'    @media (prefers-color-scheme: dark) '
+            f'{{ .z {{ fill: {p["dark"]}; }} }}\n'
+            "  </style>\n"
+        )
     x, y, w, h = extent(pts, font_size, margin, vector)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(w)}" \
 height="{math.ceil(h)}" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" role="img" \
 aria-label="The letter X drawn with zeros">
   <title>X made of 0</title>
-  <style>
-    {light_rule}
-    @media (prefers-color-scheme: dark) {{ {dark_rule} }}
-  </style>
-{group}
+{style_block}{group}
 </svg>
 """
 
@@ -427,6 +454,8 @@ def emit(tag: str, grid: list[str], outdir: str, verify: bool = False,
 
     dump(f"{tag}-ascii.txt", "\n".join(grid) + "\n")
     dump(f"{tag}-adaptive.svg", svg_adaptive(grid, palette=palette))
+    # GitHub 会剥离 README 里 SVG 的 <style>，这个版本把颜色写进内联属性
+    dump(f"{tag}-github.svg", svg_adaptive(grid, palette=palette, inline=True))
     dump(f"{tag}-card.svg", svg_card(grid, palette=palette, glow=glow))
     dump(f"{tag}-card-anim.svg", svg_card(grid, animated=True, palette=palette,
                                          glow=glow))
